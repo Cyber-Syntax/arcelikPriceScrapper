@@ -1438,6 +1438,7 @@ app_category = "Araç Buzdolabı"
 categories_file = "data/categories.json"
 explicit_file = "data/explicit_products.json"
 specs_file = "data/specs_cache.json"
+price_snapshot_file = "data/price_snapshot.json"
 
 [campaigns]
 enabled = true
@@ -1449,9 +1450,11 @@ enabled = true # prices/all icinde; ayri komut yok
 include_file = "data/product_urls.txt"
 default_specs = true
 default_fetch = "once"
-# Tek koşuda otomatik çekilecek eksik açık ürün sayısı üst sınırı.
-# Büyük listede full koşu tümünü çekmesin; --only ile daralt veya
-# --refresh-explicit ile bilinçli olarak zorla.
+# live: kategori listing fiyatı explicit cache fiyatını ezer (önerilen).
+# cache: eski davranış; yalnızca geriye dönük uyumluluk için.
+explicit_price_policy = "live"
+# Eksik açık ürün sayısı bu değeri aşarsa otomatik fetch yapılmaz.
+# Büyük listede --only ile daralt veya --refresh-explicit kullan.
 max_auto_fetch = 50
 # Istisna urunlerde ad/kategori override'i icin asagidaki gibi
 # [[products.include]] blogu eklenebilir; ayni URL dosyada olsa bile

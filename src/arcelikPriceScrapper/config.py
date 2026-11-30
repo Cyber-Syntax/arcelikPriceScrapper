@@ -101,12 +101,14 @@ class ProductsCfg(BaseModel):
     default_specs: bool = True
     default_fetch: Literal["once", "always"] = "once"
     max_auto_fetch: int = Field(50, ge=0)
+    explicit_price_policy: Literal["live", "cache"] = "live"
 
 
 class CacheCfg(BaseModel):
     categories_file: str = "data/categories.json"
     explicit_file: str = "data/explicit_products.json"
     specs_file: str = "data/specs_cache.json"
+    price_snapshot_file: str = "data/price_snapshot.json"
 
 
 class CampaignsCfg(BaseModel):
@@ -159,9 +161,9 @@ def _load_product_url_file(cfg: Config, config_path: Path) -> None:
         added += 1
     if added > 100:
         log.warning(
-            "products.include_file: %d URL; buyuk liste. Eksik explicit'ler "
-            "normal kosuda max_auto_fetch=%d ile sinirlanir; "
-            "--refresh-explicit bu siniri atlar.",
+            "products.include_file: %d URL; buyuk liste. Eksik explicit "
+            "sayisi max_auto_fetch=%d esigini asarsa normal kosuda otomatik "
+            "fetch yapilmaz; --refresh-explicit esigi atlar.",
             added,
             cfg.products.max_auto_fetch,
         )

@@ -264,6 +264,7 @@ def make_config(tmp_path: Path) -> Config:
         }
     )
     cfg.cache.explicit_file = str(tmp_path / "explicit.json")
+    cfg.cache.price_snapshot_file = str(tmp_path / "price_snapshot.json")
     return cfg
 
 
@@ -341,6 +342,7 @@ async def test_blog_explicit_is_never_fetched(tmp_path: Path) -> None:
         }
     )
     cfg.cache.explicit_file = str(tmp_path / "explicit.json")
+    cfg.cache.price_snapshot_file = str(tmp_path / "price_snapshot.json")
     report = Report("prices")
     http = FakeHttp()
     await scrape_prices(
@@ -468,6 +470,27 @@ async def test_scrape_prices_m1(tmp_path: Path) -> None:
     assert PDP_URL not in http2.calls
 
 
+async def test_scrape_prices_writes_price_snapshot(tmp_path: Path) -> None:
+    cfg = make_config(tmp_path)
+    report = Report("prices")
+    await scrape_prices(
+        FakeHttp(),
+        cfg,
+        report,
+        "2026-11-20T00:00:00Z",
+        tmp_path,
+        refresh_explicit=True,
+        cache_path=tmp_path / "categories.json",
+    )
+    snapshot = tmp_path / "price_snapshot.json"
+    assert snapshot.exists()
+    payload = json.loads(snapshot.read_text(encoding="utf-8"))
+    assert payload["version"] == 1
+    assert payload["products"]["111"]["price"] == "104299"
+    assert report.data["price_live_count"] >= 3
+    assert report.data["price_snapshot_updated"] is True
+
+
 async def test_only_scope_skips_unrelated_explicit(tmp_path: Path) -> None:
     cfg = make_config(tmp_path)
     report = Report("prices")
@@ -515,6 +538,7 @@ async def test_explicit_blacklist_blocks_url(tmp_path: Path) -> None:
         }
     )
     cfg.cache.explicit_file = str(tmp_path / "explicit.json")
+    cfg.cache.price_snapshot_file = str(tmp_path / "price_snapshot.json")
     report = Report("prices")
     http = FakeHttp()
     rows = await scrape_prices(
@@ -545,6 +569,7 @@ async def test_explicit_force_overrides_blacklist(tmp_path: Path) -> None:
         }
     )
     cfg.cache.explicit_file = str(tmp_path / "explicit.json")
+    cfg.cache.price_snapshot_file = str(tmp_path / "price_snapshot.json")
     report = Report("prices")
     rows = await scrape_prices(
         FakeHttp(),
@@ -731,6 +756,58 @@ def test_merge_prefers_id_and_keeps_different_ids() -> None:
     with_warranty = merge_product_rows([row("A", "1", "u1"), warranty])
     assert len(with_warranty) == 1
     assert with_warranty[0].product_id == "1"
+
+
+def test_merge_prefers_live_listing_over_explicit_cache() -> None:
+    def live(price: Decimal | None) -> ProductRow:
+        return ProductRow(
+            name="A",
+            product_id="1",
+            category="Buzdolabı",
+            price=price,
+            discounted_price=Decimal("90") if price is not None else None,
+            kind="product",
+            price_source="listing",
+            url="u1",
+            scraped_at="2026-11-30T00:00:00Z",
+        )
+
+    def cached() -> ProductRow:
+        return ProductRow(
+            name="A",
+            product_id="1",
+            category="Buzdolabı",
+            price=Decimal("80"),
+            discounted_price=Decimal("70"),
+            kind="explicit",
+            price_source="cache",
+            url="u2",
+            scraped_at="2026-11-30T00:00:00Z",
+        )
+
+    orders = (
+        [live(Decimal("100")), cached()],
+        [cached(), live(Decimal("100"))],
+    )
+    for rows in orders:
+        merged = merge_product_rows(rows)
+        assert len(merged) == 1
+        assert merged[0].price == Decimal("100")
+        assert merged[0].discounted_price == Decimal("90")
+        assert merged[0].kind == "product"
+        assert merged[0].price_source == "listing"
+
+    no_live_price = merge_product_rows([live(None), cached()])
+    assert len(no_live_price) == 1
+    assert no_live_price[0].price is None
+    assert no_live_price[0].discounted_price is None
+
+    cache_policy = merge_product_rows(
+        [live(Decimal("100")), cached()],
+        explicit_price_policy="cache",
+    )
+    assert cache_policy[0].price == Decimal("80")
+    assert cache_policy[0].discounted_price == Decimal("70")
 
 
 def test_progress_disabled_is_silent() -> None:

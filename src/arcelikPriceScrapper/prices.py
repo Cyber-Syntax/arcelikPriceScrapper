@@ -23,10 +23,13 @@ from .categories import (
 from .config import CategoryEntry, Config, ExplicitProduct
 from .http import BASE, AbortRun, Http
 from .models import ProductRow
+from .price_snapshot import update_price_snapshot
 from .progress import LogHeartbeat, Progress
 from .report import Report
 
 log = logging.getLogger("scrapper.prices")
+
+AUTHORITATIVE_PRICE_SOURCES = {"listing", "pdp", "manual"}
 
 SUFFIX = " ürün detaylarını incele"
 _NUM = re.compile(r"\d[\d.,]*")
@@ -814,6 +817,12 @@ def _explicit_rows(
             if product.discounted_price is not None
             else price_from_value(record.get("discounted_price"))
         )
+        if product.price is not None or product.discounted_price is not None:
+            price_source = "manual"
+        elif clean(str(record.get("scraped_at") or "")) == scraped_at:
+            price_source = "pdp"
+        else:
+            price_source = "cache"
         try:
             rows.append(
                 ProductRow(
@@ -830,10 +839,13 @@ def _explicit_rows(
                     price=price,
                     discounted_price=discounted,
                     kind="explicit",
+                    price_source=price_source,
                     code=clean(str(record.get("code") or "")),
                     title=clean(str(record.get("title") or "")),
                     url=product.url,
-                    category_path=clean(str(record.get("category_path") or "")),
+                    category_path=clean(
+                        str(record.get("category_path") or "")
+                    ),
                     source="explicit",
                     scraped_at=scraped_at,
                 )
@@ -847,8 +859,69 @@ def _explicit_rows(
     return rows
 
 
-def _merge_rows(
+def _merge_prices(  # noqa: C901, PLR0911, PLR0912
+    existing: ProductRow,
+    row: ProductRow,
+    policy: str,
+) -> None:
+    if policy == "cache":
+        if row.kind == "explicit":
+            if row.price is not None:
+                existing.price = row.price
+                existing.price_source = row.price_source
+            if row.discounted_price is not None:
+                existing.discounted_price = row.discounted_price
+            return
+        if existing.price is None and row.price is not None:
+            existing.price = row.price
+            existing.price_source = row.price_source
+        if (
+            existing.discounted_price is None
+            and row.discounted_price is not None
+        ):
+            existing.discounted_price = row.discounted_price
+        return
+
+    if existing.price_source == "manual" and (
+        existing.price is not None or existing.discounted_price is not None
+    ):
+        return
+    if row.price_source == "manual" and (
+        row.price is not None or row.discounted_price is not None
+    ):
+        existing.price = row.price
+        existing.discounted_price = row.discounted_price
+        existing.price_source = "manual"
+        return
+
+    existing_live = existing.price_source in AUTHORITATIVE_PRICE_SOURCES
+    row_live = row.price_source in AUTHORITATIVE_PRICE_SOURCES
+    if existing_live and not row_live:
+        # Canli listing/PDP fiyati varsa explicit cache onu ezemez.
+        return
+    if row_live and not existing_live:
+        existing.price = row.price
+        existing.discounted_price = row.discounted_price
+        existing.price_source = row.price_source
+        return
+    if row.price_source == "listing" and existing.price_source == "pdp":
+        existing.price = row.price
+        existing.discounted_price = row.discounted_price
+        existing.price_source = "listing"
+        return
+    if existing.price is None and row.price is not None:
+        existing.price = row.price
+        existing.price_source = row.price_source
+    if (
+        existing.discounted_price is None
+        and row.discounted_price is not None
+    ):
+        existing.discounted_price = row.discounted_price
+
+
+def _merge_rows(  # noqa: C901
     rows: list[ProductRow],
+    explicit_price_policy: str = "live",
 ) -> tuple[list[ProductRow], dict[str, list[str]], dict[str, list[str]]]:
     by_name: dict[str, list[ProductRow]] = {}
     by_id: dict[str, ProductRow] = {}
@@ -884,36 +957,38 @@ def _merge_rows(
             and existing.category != row.category
         ):
             conflicts[existing.name] = [existing.category, row.category]
-        if row.kind == "explicit" and existing.kind != "explicit":
+        _merge_prices(existing, row, explicit_price_policy)
+        if row.kind == "product" and existing.kind == "explicit":
+            existing.kind = "product"
+        elif row.kind == "explicit" and existing.kind != "product":
             existing.kind = "explicit"
         existing.category = existing.category or row.category
         existing.category_path = existing.category_path or row.category_path
-        existing.price = existing.price if existing.price is not None else row.price
-        existing.discounted_price = (
-            existing.discounted_price
-            if existing.discounted_price is not None
-            else row.discounted_price
-        )
         existing.product_id = existing.product_id or row.product_id
         existing.code = existing.code or row.code
         existing.title = existing.title or row.title
         existing.url = existing.url or row.url
-        if row.kind == "explicit" and row.price is not None:
-            existing.price = row.price
-        if row.kind == "explicit" and row.discounted_price is not None:
-            existing.discounted_price = row.discounted_price
         if row.kind == "explicit" and row.category:
             existing.category = row.category
-            existing.category_path = row.category_path or existing.category_path
+            existing.category_path = (
+                row.category_path or existing.category_path
+            )
         existing.source = existing.source or row.source
         if existing.product_id:
             by_id[existing.product_id] = existing
-    return [row for bucket in by_name.values() for row in bucket], sources, conflicts
+    merged = [row for bucket in by_name.values() for row in bucket]
+    return merged, sources, conflicts
 
 
-def merge_product_rows(rows: list[ProductRow]) -> list[ProductRow]:
+def merge_product_rows(
+    rows: list[ProductRow],
+    *,
+    explicit_price_policy: str = "live",
+) -> list[ProductRow]:
     """Ayni adli satirlari tekillestirir (garanti + kategori + explicit)."""
-    merged, _sources, _conflicts = _merge_rows(rows)
+    merged, _sources, _conflicts = _merge_rows(
+        rows, explicit_price_policy=explicit_price_policy
+    )
     merged.sort(key=lambda row: row.name.lower())
     return merged
 
@@ -993,6 +1068,11 @@ async def scrape_prices(
 
     if progress is not None and targets:
         progress.start("kategoriler", len(targets))
+    if targets:
+        log.info(
+            "fiyatlar canli listing'den cekiliyor: %d kategori",
+            len(targets),
+        )
     patterns = list(cfg.categories.exclude) + list(exclude or [])
     assigned: dict[str, dict[str, object]] = {}
     per_cat: dict[str, int] = {}
@@ -1012,7 +1092,11 @@ async def scrape_prices(
             report.warn(f"{node.slug}: {exc!r}")
             continue
         per_cat[node.slug] = len(result.cards)
-        log.info("%s: %d products", node.slug, len(result.cards))
+        log.info(
+            "%s: %d urun canli listing'den alindi",
+            node.slug,
+            len(result.cards),
+        )
         if progress is not None:
             progress.advance(
                 products=len(result.cards), detail=node.slug
@@ -1090,6 +1174,7 @@ async def scrape_prices(
                     category=category_str,
                     price=card.price,
                     discounted_price=card.discounted,
+                    price_source="listing",
                     code=card.code,
                     title=card.title,
                     url=url,
@@ -1231,7 +1316,10 @@ async def scrape_prices(
             "satirlar ID ile ayrilacak, kontrol edin"
         )
 
-    merged, sources, name_conflicts = _merge_rows(rows)
+    merged, sources, name_conflicts = _merge_rows(
+        rows,
+        explicit_price_policy=run_cfg.products.explicit_price_policy,
+    )
     all_conflicts = {**url_conflicts, **name_conflicts}
     if all_conflicts:
         report.set("category_conflicts", dict(list(all_conflicts.items())[:50]))
@@ -1303,4 +1391,11 @@ async def scrape_prices(
                 f"sitemap'te olup bu kosuda taranmayan {len(missing)} urun "
                 "(missing.txt)"
             )
+    update_price_snapshot(
+        Path(run_cfg.cache.price_snapshot_file),
+        merged,
+        scraped_at,
+        report,
+        partial=http.aborted is not None,
+    )
     return merged

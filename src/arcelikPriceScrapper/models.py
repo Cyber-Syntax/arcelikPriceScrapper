@@ -12,6 +12,7 @@ class ProductRow(BaseModel):
     price: Decimal | None = None
     discounted_price: Decimal | None = None
     kind: str = "product"  # product | warranty | explicit
+    price_source: str = "listing"  # listing | pdp | cache | manual | warranty
     code: str = ""
     title: str = ""
     url: str = ""

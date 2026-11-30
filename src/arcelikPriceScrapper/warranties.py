@@ -115,6 +115,7 @@ def parse_warranty_html(
                         category=category,
                         price=price,
                         kind="warranty",
+                        price_source="warranty",
                         title=f"{group} {period}".strip(),
                         url=url,
                         category_path=category,
