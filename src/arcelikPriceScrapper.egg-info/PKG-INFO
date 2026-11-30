@@ -14,8 +14,8 @@ Classifier: Operating System :: POSIX
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
 License-File: LICENSE
-Requires-Dist: curl_cffi
-Requires-Dist: selectolax
+Requires-Dist: curl-cffi>=0.16.3
+Requires-Dist: selectolax>=1.0.1
 Requires-Dist: openpyxl
 Requires-Dist: pydantic>=2
 Dynamic: license-file
@@ -31,7 +31,7 @@ Kısa kullanım rehberi. Ayrıntılı gereksinimler ve kararlar için docs/prd.m
 - Bayios'un 11 sütunlu Excel şablonunu (Ürün ID ilk, Ürün Özellikleri JSON son) ve aynı verinin CSV'sini üretir.
 - Her koşuda out/catalog_<stamp>.json + out/catalog.json (latest) üretir; JSON varsayılan formattır.
 - Ürün anahtarı ID'dir; aynı ID birleşir, aynı ad farklı ID ise ayrı satır kalır ve raporlanır.
-- Ek garanti ürün koşusunda ürünlerle birlikte gelir (ayrı komut/dosya yok); kampanyalar out/kampanyalar/ altında kampanya başına dosya üretir.
+- Ek garanti ürün koşusunda ürünlerle birlikte gelir (ayrı komut/dosya yok); kampanyalar out/kampanyalar/ altında kampanya JSON'u üretir (kampanya başına Excel/CSV dosya düzeni M3'te).
 
 ## 1. Hızlı test (Bayios'a dokunmadan)
 
@@ -79,7 +79,7 @@ Test için out-test kullan; gerçek out/ klasörünü ezme.
 
     gh workflow run scrape.yml -f command=prices -f format=json -f refresh_explicit=true
 
-   Bu koşu 2296 explicit URL'yi ve tüm seçili ürünlerin specs'ini çeker.
+   Bu koşu, kara liste ve kategori kapsamından geçen eksik explicit URL'leri ve seçili ürünlerin specs'ini çeker.
    Workflow sonunda data/categories.json, data/explicit_products.json ve data/specs_cache.json otomatik commit edilir.
    İlk koşu uzun sürebilir; timeout 360 dakikadır.
 
@@ -224,7 +224,7 @@ Tüm dosyayı config.toml'a yapıştırma; sadece istediğin blokları kopyala.
     specs_file = "data/specs_cache.json"
 
     [campaigns]
-    dir = "out/kampanyalar"
+    enabled = true
 
     [warranties]
     enabled = true      # prices/all icinde; ayri komut yok

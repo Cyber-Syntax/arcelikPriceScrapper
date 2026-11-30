@@ -43,10 +43,10 @@ lint = [
 
 [package.metadata]
 requires-dist = [
-    { name = "curl-cffi" },
+    { name = "curl-cffi", specifier = ">=0.16.3" },
     { name = "openpyxl" },
     { name = "pydantic", specifier = ">=2" },
-    { name = "selectolax" },
+    { name = "selectolax", specifier = ">=1.0.1" },
 ]
 
 [package.metadata.requires-dev]

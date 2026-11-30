@@ -1,4 +1,4 @@
-curl_cffi
-selectolax
+curl-cffi>=0.16.3
+selectolax>=1.0.1
 openpyxl
 pydantic>=2

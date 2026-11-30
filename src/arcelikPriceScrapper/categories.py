@@ -73,7 +73,8 @@ def norm_key(text: str | None) -> str:
 def norm_pattern(text: str | None) -> str:
     """Glob (*, ?) koruyan karsilastirma anahtari."""
     text = clean(text).translate(_TR_MAP).casefold()
-    text = re.sub(r"[^a-z0-9*?]+", " ", text)
+    text = re.sub(r"[^a-z0-9*?/]+", " ", text)
+    text = re.sub(r"\s*/\s*", "/", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -312,7 +313,12 @@ class CategoryTree:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return None
-        fetched = float(data.get("fetched_at") or 0)
+        if not isinstance(data, dict):
+            return None
+        try:
+            fetched = float(data.get("fetched_at") or 0)
+        except (TypeError, ValueError):
+            return None
         if time.time() - fetched > ttl_hours * 3600:
             return None
         try:
