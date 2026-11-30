@@ -24,7 +24,7 @@ M2 ürün özellikleri kapsamı netleşti:
 5. features: .pdp-technologies .ftc-item; title .ftc-title, text .ftc-text. br newline; small/div içeriği parse edilir; small note alanına alınır. Medya/gif/resim/video indirilmez.
 6. specifications: #pdp-features-container .feature-item; group .title; dt/dd; (group,name,value) tekilleştirilir.
 7. Format: json | excel | csv | both; varsayılan json. catalog.json her zaman; Excel/CSV seçilirse 11 sütunla yedek.
-8. Cache: data/specs_cache.json; ID veya URL anahtarı; --refresh-specs zorlar.
+8. Cache: data/specs_cache.json; anahtar önce ürün ID, yoksa normalize URL; --refresh-specs zorlar.
 
 ## Sonuçlar
 

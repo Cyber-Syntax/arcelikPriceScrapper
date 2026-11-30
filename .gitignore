@@ -2,6 +2,7 @@
 /scrape
 # data
 /out
+/out-test/
 */out/
 
 # ignore vscode
@@ -15,7 +16,6 @@
 
 # ruff
 .ruff_cache
-*.vim
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -93,6 +93,7 @@ class Progress:
 
     def close(self) -> None:
         if self.enabled and self._active:
+            self._render(force=True)
             self.stream.write("\n")
             self.stream.flush()
             self._active = False

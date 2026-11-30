@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from openpyxl import Workbook
-from openpyxl.styles import Font
+from openpyxl.styles import Alignment, Font
 
 from .models import ProductRow
 from .report import Report
@@ -108,6 +108,7 @@ def write_campaigns_json(
     campaigns: list[dict[str, Any]],
     scraped_at: str,
     stamp: str,
+    partial: bool = False,
 ) -> Path:
     target = out_dir / "kampanyalar"
     target.mkdir(parents=True, exist_ok=True)
@@ -120,8 +121,11 @@ def write_campaigns_json(
         ensure_ascii=False,
         indent=2,
     )
-    (target / "campaigns.json").write_text(payload, encoding="utf-8")
-    path = target / f"kampanyalar_{stamp}.json"
+    if not partial:
+        (target / "campaigns.json").write_text(payload, encoding="utf-8")
+    path = target / (
+        f"kampanyalar_{stamp}" + (".partial" if partial else "") + ".json"
+    )
     path.write_text(payload, encoding="utf-8")
     return path
 
@@ -131,6 +135,7 @@ def write_catalog(
     rows: list[ProductRow],
     scraped_at: str,
     stamp: str | None = None,
+    partial: bool = False,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(
@@ -139,10 +144,13 @@ def write_catalog(
         indent=2,
     )
     latest = out_dir / "catalog.json"
-    latest.write_text(payload, encoding="utf-8")
+    if not partial:
+        latest.write_text(payload, encoding="utf-8")
     if not stamp:
         return latest
-    path = out_dir / f"catalog_{stamp}.json"
+    path = out_dir / (
+        f"catalog_{stamp}" + (".partial" if partial else "") + ".json"
+    )
     path.write_text(payload, encoding="utf-8")
     return path
 
@@ -272,6 +280,9 @@ def _write_excel(tables: list[Table], out_dir: Path, base: str) -> Path:
             for idx in t.money_cols:
                 if idx < len(row):
                     row[idx].number_format = "#,##0.00"
+            for cell in row:
+                if isinstance(cell.value, str) and "\n" in cell.value:
+                    cell.alignment = Alignment(wrap_text=True)
         for col_idx, header in enumerate(t.headers):
             width = len(str(header))
             for row in t.rows[:500]:

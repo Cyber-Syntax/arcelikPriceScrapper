@@ -70,7 +70,7 @@ def parse_spec_details(html: str) -> SpecDetails:
                 flags=re.S | re.I,
             )
             text = _html_text(main_html)
-        if not title and not text and not note:
+        if not title and not text:
             continue
         key = (title, text, note)
         if key in seen_features:
@@ -149,6 +149,10 @@ def _key(row: ProductRow) -> str:
     return row.product_id or row.url
 
 
+def _has_content(entry: dict[str, object]) -> bool:
+    return bool(entry.get("features") or entry.get("specifications"))
+
+
 async def enrich_specs(
     http: Http,
     rows: list[ProductRow],
@@ -161,8 +165,13 @@ async def enrich_specs(
 ) -> list[ProductRow]:
     path = Path(cfg.cache.specs_file)
     cache = load_specs_cache(path, report)
+    specs_disabled = {
+        product.url for product in cfg.products.include if not product.specs
+    }
     candidates: list[ProductRow] = [
-        row for row in rows if row.kind != "warranty" and row.url
+        row
+        for row in rows
+        if row.kind != "warranty" and row.url and row.url not in specs_disabled
     ]
     to_fetch: list[ProductRow] = []
     for row in candidates:
@@ -171,6 +180,7 @@ async def enrich_specs(
             entry is not None
             and not refresh
             and entry.get("cache_version") == SPECS_CACHE_VERSION
+            and _has_content(entry)
         ):
             _apply(row, entry)
         else:
@@ -219,6 +229,14 @@ async def enrich_specs(
             except Exception as exc:  # noqa: BLE001
                 failures += 1
                 report.warn(f"spec parse hatasi ({row.url}): {exc}")
+                if heartbeat is not None:
+                    heartbeat.tick(failed=True)
+                if progress is not None:
+                    progress.advance()
+                continue
+            if not details.features and not details.specifications:
+                failures += 1
+                report.warn(f"spec parse bos sonuc ({row.url})")
                 if heartbeat is not None:
                     heartbeat.tick(failed=True)
                 if progress is not None:

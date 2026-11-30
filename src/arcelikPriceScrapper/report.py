@@ -3,11 +3,37 @@ from __future__ import annotations
 import json
 import logging
 import os
+import subprocess
+import uuid
 from datetime import UTC, datetime
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
 log = logging.getLogger("scrapper.report")
+
+
+def _app_version() -> str:
+    try:
+        return metadata.version("arcelikPriceScrapper")
+    except metadata.PackageNotFoundError:
+        return "0.1.0"
+
+
+def _git_commit() -> str:
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"]
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=5,
+        )
+        return out.stdout.strip() or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
 
 
 class Report:
@@ -16,6 +42,9 @@ class Report:
         self.data: dict[str, Any] = {
             "command": command,
             "started_at": self._start.isoformat(timespec="seconds"),
+            "run_id": uuid.uuid4().hex,
+            "app_version": _app_version(),
+            "git_commit": _git_commit(),
             "warnings": [],
         }
 

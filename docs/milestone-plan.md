@@ -163,7 +163,7 @@ Durum: Kısmen uygulandı. Kampanya JSON desteği eklendi; kampanya başına dos
 3. Kampanya çıktıları out/kampanyalar/ altında kampanya başına dosya.
 4. Ürün dosyaları urunler_<tarih-saat>; kampanya dosyaları kampanya-<tarih-saat>-<kampanya-adı>.
 5. ADR-0007'nin 3 sütun formatı korunuyor; dosya düzeni ADR-0008 ile güncellendi.
-6. Ürün ID'si ana products ilk sütunu; 10 sütunlu çıktı (ADR-0009).
+6. Ürün ID'si ana products ilk sütunu; 11 sütunlu çıktı (ADR-0009).
 7. blog/ URL'leri ve blog kategori düğümleri config'den bağımsız dışlanır (ADR-0009).
 8. M2 ürün özellikleri: catalog.json her zaman; ana products 11. sütun JSON; Excel/CSV yedek; ftc-text metinleri v1'de alınır.
 9. Kampanyalar M3'te; JSON desteği eklendi, per-file/Excel-CSV düzeni bekliyor.

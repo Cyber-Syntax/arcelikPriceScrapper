@@ -221,7 +221,7 @@ Yeni davranış: nav ağacını okur, tek istek atar. Sonucu konsola dökmez; ou
 4. Her hedef düğüm için listing sayfaları gezilir: /slug, ?page=1, ?page=2, ...; yeni kart gelmeyince veya 0 kart gelince durulur; max_pages sınırı uygulanır.
 5. Kartlardan ad, başlık, URL, ID/kod, hierarchy ve fiyatlar okunur. ID data-product-code; yoksa gömülü JSON products[].id/JSON-LD sku. Aynı URL birden fazla kaynakta görülürse kaynak listesi birleştirilir.
 6. Her ürün için Kategori bölüm 5.2'ye göre çözülür. Kart hierarchy hedef düğümün kendisi, alt kategorisi veya üst kategorisi değilse ürün çapraz satış sayılır ve dışlanır (out_of_scope_products); kara listedeki kaynaklar elenir; en az bir izinli kaynak kaldıysa ürün dahil edilir.
-7. Açık ürünler data/explicit_products.json cache'inden okunur. Haftalık koşu bu ürünler için istek atmaz; yalnızca specs komutu veya --refresh-explicit isteği atar.
+7. Açık ürünler data/explicit_products.json cache'inden okunur; cache'te olmayan veya fetch = "always" olanlar ilk prices/all koşusunda çekilir, sonraki koşularda tekrar çekilmez. specs veya --refresh-explicit ile yenileme zorlanır.
 8. Ek garanti statik tablosu aynı ürün koşusunda eklenir (ayrı komut/dosya yok). Kampanya koşulları ve kampanya dosyaları ayrı campaigns komutunda üretilir.
 9. Doğrulama: boş fiyat oranı, ID'siz ürün sayısı, aynı adda farklı ID çakışması, çakışan adlar, çözülemeyen kategoriler, listing sonuç sayısı ile parse edilen kart sayısı farkı.
 10. Çıktılar yazılır; run_report.json ve meta üretilir. 403/429 abort ise partial yazılır ve Release yapılmaz.
@@ -242,7 +242,7 @@ Yeni davranış: nav ağacını okur, tek istek atar. Sonucu konsola dökmez; ou
 - Haftalık prices/all koşusu cache'te olmayan veya fetch = "always" olan açık ürünler için ilk seferde ağ isteği atar; cache'te olanları tekrar çekmez. --refresh-explicit tümünü zorla yeniler. Fetch başarısızsa uyarı verir; config'teki name/category/price ile satır üretir veya ürünü atlar.
 - --only verildiğinde açık ürünler yalnızca seçili app_category kümesindeyse ve kara listede değilse çıktıya girer; tam koşuda (--only yok) kara liste dışındaki tümü girer.
 - --only bir ürün URL'si de kabul eder (ör. https://www.arcelik.com.tr/10-kg-kurutma-makinesi/1001-kmx-kurutma-makinesi). Bu durumda kategori taraması atlanır; URL doğrudan açık ürün olarak işlenir ve cache'e yazılır.
-- specs komutu: --only URL, --only-new, --refresh, --config, --format. Başarısız fetch eski cache kaydını silmez.
+- specs komutu: --only URL, --exclude, --refresh-specs, --config, --format. Başarısız fetch eski cache kaydını silmez.
 - Cache anahtarı normalize edilmiş URL'dir. Kayıt: name, title, category_lv1/lv2/lv3, app_category, price, discounted_price, specs[], scraped_at, content_hash. M1 notu: specs alanı henüz yok; specs M2'de eklenecek.
 
 ### 6.3 missing.txt

@@ -1,6 +1,7 @@
 # ADR-0007: Kampanya çıktı formatı (Bayios)
 
-- Durum: Kabul edildi; dosya düzeni ADR-0008 ile güncellendi
+- Durum: Kabul edildi
+- Superseded by ADR-0008 (dosya düzeni)
 - Tarih: 2026-11-21
 - İlgili: PRD 9.5, ADR-0004
 - Karar veren: Ürün sahibi + geliştirici
@@ -29,8 +30,7 @@ Bayios'un kampanya detay ekranı şu tabloyu kullanıyor:
    - İlişki Türü her satırda "İlgili ürün".
    - Gerekli Adet boş.
    - URL/fiyat/tarih/kampanya ID yok.
-3. Excel'de her kampanya ayrı sheet; sheet adı kampanya adının temizlenmiş hali + sıra numarası.
-   CSV'de her kampanya ayrı dosya; dosya adı sıra + kampanya adı slug'ı.
+3. (ADR-0008 ile değişti: kampanya başına ayrı dosya) Excel'de her kampanya ayrı sheet; sheet adı kampanya adının temizlenmiş hali + sıra numarası. CSV'de her kampanya ayrı dosya; dosya adı sıra + kampanya adı slug'ı.
 4. Aynı kampanyada aynı ürün adı tekrarlanırsa tek satıra indirilir.
 5. Kampanya adı Bayios'ta elle girilir; campaigns tablosundaki name ve dosya eşlemesi hangi dosyanın hangi kampanya olduğunu gösterir.
 6. Ürünü olmayan kampanya için Bayios tablosu üretilmez; product_count = 0 kalır.

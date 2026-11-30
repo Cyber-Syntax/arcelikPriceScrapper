@@ -22,7 +22,7 @@ Bayios ürünleri Ürün Adı ile eşleştiriyor. İki kaynağın adları farkl�
 2. Adlar statik tablodaki gibi korunur; kategori sabit "Ek Garanti"dir.
 3. Satırlar products çıktısına normal ürün gibi girer (D8); kind = warranty; url = statik sayfa.
 4. /ekgaranti kategorisi ek garanti için taranmaz; ileride SKU zenginleştirmesi gerekirse ayrı ADR ile eklenir.
-5. rowspan forward-fill korunur; fiyatı olmayan satır atlanır; sıfır satır veya yüksek fiyatsız oranı hatadır.
+5. rowspan forward-fill korunur; fiyatı olmayan satır atlanır ve sayılır; sıfır satırda veya yüksek fiyatsız oranında uyarı verilir ve ürün koşusu sürer.
 
 ## Sonuçlar
 
@@ -47,5 +47,5 @@ Olumsuz / dikkat:
 - Statik tablo seçicisi: /ek-garanti-uygulamalari; tablo birden fazla olabilir; "Tanım" ve "Fiyat" sütunları başlıktan bulunur.
 - rowspan/colspan açılır; hücreler ileri doldurulur.
 - Ürün adı = Ek Garanti Tanım; kategori = config warranty_category (varsayılan "Ek Garanti").
-- Fiyat parse edilemezse satır atlanır ve sayılır; toplam satır 0 ise hata.
+- Fiyat parse edilemezse satır atlanır ve sayılır; toplam satır 0 ise uyarı verilir ve ürün koşusu sürer.
 - Aynı ad birden fazla satırda varsa uyarı.

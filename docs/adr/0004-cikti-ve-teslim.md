@@ -25,13 +25,13 @@ v0.6'da ürün ID'si ilk sütun olarak eklendi; ana products 11 sütun oldu (son
    - run_report.json içinde
 3. --with-scraped-at opt-in olarak 12. sütunu ekler; yalnızca importer'ın fazla sütunu yok saydığı doğrulandıktan sonra kullanılır.
 4. Çıktı formatı json, excel, csv veya both; varsayılan json. catalog.json her zaman yazılır; Excel/CSV seçilirse aynı 11 sütunla yedek. Excel çok sayfa, CSV tablo başına dosya.
-5. Ana ürün workbook'u: products, products_full, meta, categories. catalog.json tüm ürün/özellik kataloğunu taşır. Kampanyalar ayrı dosyalarda (ADR-0007/0008); campaign_products referans tablosu kampanya dosyasında veya ayrı referans çıktısında tutulur.
+5. Ana ürün workbook'u: products + meta; --full ile products_full eklenir. Kategori listesi list-categories komutuyla ayrı çıktı (kategoriler_<stamp>) olarak üretilir. catalog.json tüm ürün/özellik kataloğunu taşır. Kampanyalar ayrı dosyalarda (ADR-0007/0008); campaign_products referans tablosu kampanya dosyasında veya ayrı referans çıktısında tutulur.
 6. Teslim:
    - GitHub Actions artifact (14 gün, hata ayıklama)
    - GitHub Release tag data-latest; tarihli dosya adları; overwrite; yalnızca başarılı koşu
    - Partial çıktı Release'e yüklenmez
-7. Zamanlama: haftalık (Pazartesi 03:00 UTC) + workflow_dispatch (command/only/format). Manuel yerel CLI de desteklenir.
-8. Repoya veri commit edilmez. (Açık ürün specs cache'i istisnadır; ADR-0006.)
+7. Zamanlama: aylık iki kez (her ayın 1'i ve 15'i, 03:00 Europe/Istanbul) + workflow_dispatch (command/only/format). Manuel yerel CLI de desteklenir.
+8. Repoya veri commit edilmez. (Kategori ağacı, açık ürün ve specs cache'leri istisnadır; ADR-0006.)
 9. Başarısız/abort koşuda çıkış kodu 2; workflow fail olur; Release adımı çalışmaz.
 
 ## Sonuçlar
@@ -58,7 +58,7 @@ Olumsuz / dikkat:
 
 ## Uygulama notları
 
-- Excel sayfa sırası: products (11 sütun, Ürün ID ilk, JSON son), products_full, meta, categories. catalog.json ayrıdır. Kampanya dosyaları out/kampanyalar/ altında ayrıdır.
+- Excel sayfa sırası: products (11 sütun, Ürün ID ilk, JSON son), --full ile products_full, meta. Kategoriler list-categories ile ayrı çıktıdır. catalog.json ayrıdır. Kampanya dosyaları out/kampanyalar/ altında ayrıdır.
 - Ürün CSV adları: urunler_<stamp>_products.csv, _products_full.csv, _meta.csv, _categories.csv. JSON: out/catalog.json. Kampanya CSV'leri ayrı dosyalardadır.
 - Para hücreleri Excel'de sayısal, #,##0.00; CSV'de iki ondalık.
 - Fiziksel Stok, Alış Fiyatı, Kredi Kartı Taban Fiyatı, Nakit Taban Fiyatı, Aktif Kampanya her zaman boş.

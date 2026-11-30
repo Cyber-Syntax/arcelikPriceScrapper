@@ -41,6 +41,11 @@ on:
         type: boolean
         default: false
 
+      refresh_specs:
+        description: "Specs cache'ini de yenile"
+        type: boolean
+        default: false
+
   issues:
     types: [labeled]
 
@@ -81,6 +86,7 @@ jobs:
           INPUT_ONLY: ${{ github.event.inputs.only }}
           INPUT_FORMAT: ${{ github.event.inputs.format }}
           INPUT_REFRESH_EXPLICIT: ${{ github.event.inputs.refresh_explicit }}
+          INPUT_REFRESH_SPECS: ${{ github.event.inputs.refresh_specs }}
           LABEL: ${{ github.event.label.name }}
 
         run: |
@@ -107,6 +113,7 @@ jobs:
           FORMAT="${INPUT_FORMAT:-both}"
           ONLY="${INPUT_ONLY:-}"
           REFRESH_EXPLICIT="${INPUT_REFRESH_EXPLICIT:-false}"
+          REFRESH_SPECS="${INPUT_REFRESH_SPECS:-false}"
 
           # Issue etiketiyle tetiklenirse kategori fiyatlarini cek.
           if [ -n "${LABEL:-}" ]; then
@@ -131,6 +138,10 @@ jobs:
 
               if { [ "${CMD}" = "prices" ] || [ "${CMD}" = "all" ]; } && [ "${REFRESH_EXPLICIT}" = "true" ]; then
                 ARGS+=(--refresh-explicit)
+              fi
+
+              if [ "${REFRESH_SPECS}" = "true" ]; then
+                ARGS+=(--refresh-specs)
               fi
 
               arcelikPriceScrapper "${CMD}" \
@@ -179,6 +190,19 @@ jobs:
           path: out/
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Clear previous data-latest assets
+        if: success() && steps.scraper.outputs.ran == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ids="$(gh release view data-latest --json assets --jq '.assets[].id' 2>/dev/null || true)"
+          if [ -n "${ids}" ]; then
+            echo "${ids}" | while read -r id; do
+              gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${id}" || true
+            done
+          fi
 
       - name: Publish GitHub Release
         if: success() && steps.scraper.outputs.ran == 'true'

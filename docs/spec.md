@@ -8,6 +8,8 @@ Scraper ürünleri önce tek bir standart veri modelinde oluştursun.
 
 - `id` – Stabil ve benzersiz ürün kimliği (products.id)
 - `product_name` – Ürün adı
+- `category` – Bayios kategori adı
+- `kind` – `product`, `warranty` veya `explicit`
 - `price` – Normal fiyat
 - `discounted_price` – İndirimli fiyat
 - `currency` – Para birimi
@@ -31,10 +33,10 @@ Aynı veri modelinden üç format üret:
 
 **Excel**
 
-- Tek sayfa, her ürün bir satır.
-- Ana products 11 sütun; son sütun `details_json`.
+- Ürünler sayfası tek import tablosudur; her ürün bir satır. Auxiliary sayfalar (products_full, meta) da olabilir.
+- Ana products 11 sütun; son sütun başlığı `Ürün Özellikleri (JSON)` (mantıksal alan adı `details_json`).
 - Ürün bilgileri ayrı sütunlarda.
-- `features` ve `specifications` tek bir `details_json` sütununda JSON olarak saklansın.
+- `features` ve `specifications`, `Ürün Özellikleri (JSON)` sütununda tek JSON olarak saklansın.
 
 **CSV**
 
@@ -56,7 +58,7 @@ JSON import doğrudan aynı ortak veri modeline bağlansın.
 
 ## 4. Veri Bütünlüğü
 
-- `id` üzerinden mükerrer kayıt kontrolü yap.
+- `id` üzerinden mükerrer kayıt kontrolü yap; ID'siz garanti (kind=warranty) satırları adla eşleştirilir.
 - Ürün güncelleme ve yeni ürün ekleme senaryolarını destekle.
 - Fiyatları hassas sayısal formatta sakla (Decimal).
 - Eksik özellikler import işlemini bozmamalı.

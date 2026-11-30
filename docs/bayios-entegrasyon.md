@@ -92,7 +92,7 @@ Kurallar:
 - Medya/gif/resim/video alanı yoktur.
 - Boş detay: {"features":[],"specifications":[]}.
 - JSON hücresi boşsa mevcut detaylar değiştirilmemeli.
-- Boş listeler gelirse detaylar temizlenebilir; bunu import kuralı olarak netleştir.
+- Boş listeler (features/specifications açıkça boş liste) gelirse mevcut detaylar temizlenmeli; boş JSON hücresi mevcut detaylara dokunmamalıdır.
 - Bozuk JSON satırı tüm dosyayı düşürmemeli; satır hatası raporlanmalı, ürün alanları ise mümkünse güncellenmeli.
 
 ### 3.3 Excel/CSV import akışı
@@ -153,7 +153,7 @@ out/catalog.json (latest kopya)
 
 - schema_version kontrol edilir; desteklenmeyen sürüm açık hata verir.
 - Ürünler ID ile upsert edilir.
-- Aynı ID birden fazla kez gelirse son kayıt değil, ilk kayıt + uyarı veya son kayıt kuralı netleştirilmeli; öneri: ilk kayıt, çakışma raporu.
+- Aynı ID birden fazla kez gelirse ilk kayıt korunmalı, sonraki kayıtlar atlanmalı ve çakışma raporlanmalı.
 - ID boşsa ada göre legacy eşleştir; yeni ID üretme.
 - features/specifications her zaman replace edilir (catalog tam snapshot'tır).
 - Eksik ürünler silinmez; delist yapılmaz.
@@ -178,8 +178,8 @@ out/kampanyalar/campaigns.json (latest)
         {
           "id": "dugun-com",
           "name": "Düğün.com Kampanyası",
-          "category": "kampanyalar",
-          "url": "https://www.arcelik.com.tr/kampanyalar/...",
+          "category": "beyaz-esya",
+          "url": "https://www.arcelik.com.tr/kampanyalar/beyaz-esya/dugun-com",
           "date_text": "17-20 Kasım 2026",
           "start_date": "2026-11-17",
           "end_date": "2026-11-20",

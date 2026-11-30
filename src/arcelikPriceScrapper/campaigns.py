@@ -8,6 +8,7 @@ from urllib.parse import unquote, urlparse
 
 from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
+from .config import BASE_HOSTS
 from .export import Table
 from .http import BASE, Http
 from .prices import Card, clean, norm_url, parse_cards_tree, parse_price
@@ -131,7 +132,10 @@ def parse_date_range(text: str | None) -> tuple[str, str] | None:
 def _is_campaign_href(href: str | None) -> bool:
     if not href:
         return False
-    parts = urlparse(norm_url(href)).path.strip("/").split("/")
+    url = norm_url(href)
+    if urlparse(url).netloc not in BASE_HOSTS:
+        return False
+    parts = urlparse(url).path.strip("/").split("/")
     return (
         len(parts) == 3
         and parts[0] == "kampanyalar"
@@ -171,6 +175,10 @@ def discover_campaigns(html: str) -> dict[str, str | None]:
     return found
 
 
+def _unique(items: list[str]) -> list[str]:
+    return list(dict.fromkeys(items))
+
+
 def extract_conditions(tree: HTMLParser) -> str:
     for li in tree.css("li"):
         own = clean(li.text(strip=True))
@@ -178,7 +186,7 @@ def extract_conditions(tree: HTMLParser) -> str:
             items = [clean(x.text(strip=True)) for x in li.css("li")]
             items = [i for i in items if i]
             if items:
-                return "\n".join(items)
+                return "\n".join(_unique(items))
             return clean(own.removeprefix("Katılım Koşulları"))
     # yedek: baslik elemani bulup ust elemanin metnini al
     for node in tree.css("a, button, span, div, h2, h3, h4, strong, p, label"):
@@ -194,7 +202,7 @@ def extract_conditions(tree: HTMLParser) -> str:
                 if clean(t)
             ]
             lines = [x for x in lines if x != "Katılım Koşulları"]
-            return "\n".join(lines[:30])
+            return "\n".join(_unique(lines))
     return ""
 
 
@@ -213,7 +221,10 @@ def parse_cards_fallback(tree: HTMLParser) -> dict[str, Card]:
         for _ in range(6):
             if node is None or len(node.css("h2 a[href]")) != 1:
                 break
-            best = clean(node.text(separator=" ", strip=True))
+            text = clean(node.text(separator=" ", strip=True))
+            best = text
+            if re.search(r"\d[\d.,]*\s*TL", text):
+                break
             node = node.parent
         prices = [parse_price(m) for m in re.findall(r"\d[\d.,]*\s*TL", best)]
         prices = [p for p in prices if p is not None]

@@ -1,6 +1,7 @@
 # ADR-0006: Ürün özellikleri ve tek seferlik cache
 
-- Durum: Kısmen güncellendi (kapsam/çıktı: ADR-0010)
+- Durum: Kısmen güncellendi
+- Superseded by ADR-0010 (kapsam/çıktı)
 - Tarih: 2026-11-20
 - Not: M2'de kapsam tüm seçili ürünler, çıktı catalog.json + 11. sütun oldu (ADR-0010); aşağıdaki 1/2/5/7 tarihsel karardır.
 - İlgili: PRD v0.4 bölüm 6.2, 6.4, 9.3; ADR-0002
@@ -54,5 +55,5 @@ Olumsuz / dikkat:
 - Cache yazımı atomik: temp dosya + rename; yarıda kalan yazma eski kaydı bozmaz.
 - content_hash ile değişiklik tespiti opsiyonel; --refresh zorlar.
 - Aynı URL iki kez taranmaz; cache anahtarı normalize URL.
-- specs çıktısı Excel'de product_specs sayfası, CSV'de ayrı dosya.
+- Specs çıktısı catalog.json ve ana products 11. sütununda taşınır (ADR-0010); ayrı product_specs Excel/CSV yoktur.
 - 1001 KMX kabul testi: 6 grup, 43 satır; Kurutma Kapasitesi = 10 kg; Akıllı Nem Sensörü = Eco Sense; Kurutma Teknolojisi = Isı Pompalı.

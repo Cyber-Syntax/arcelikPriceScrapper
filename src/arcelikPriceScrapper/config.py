@@ -82,7 +82,7 @@ class ExplicitProduct(BaseModel):
         if parsed.netloc not in BASE_HOSTS:
             raise ValueError(f"not an arcelik url: {v!r}")
         path = parsed.path.strip("/")
-        if len(path.split("/")) < 2:
+        if len(path.split("/")) != 2:
             raise ValueError(f"product url must have 2 path segments: {v!r}")
         return f"https://www.arcelik.com.tr/{path}"
 

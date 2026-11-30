@@ -156,8 +156,6 @@ def parse_cards_tree(tree: HTMLParser) -> dict[str, Card]:
                 break
         price = _first_price(card.css(".prd-price .prc"))
         discounted = _first_price(card.css(".prc-third"))
-        if price is None and discounted is not None:
-            price, discounted = discounted, None
         if price is not None and discounted is not None and price == discounted:
             discounted = None
         rows[url] = Card(
@@ -277,11 +275,15 @@ def parse_pdp_summary(html: str, url: str = "") -> PdpSummary:
         regular = price
         discounted = None
 
-    code = clean(str(ld.get("sku") or ld.get("productID") or ""))
-    if not code:
-        code_node = tree.css_first("[data-product-code]")
-        if code_node is not None:
-            code = clean(code_node.attributes.get("data-product-code") or "")
+    code_node = tree.css_first("[data-product-code]")
+    data_code = (
+        clean(code_node.attributes.get("data-product-code") or "")
+        if code_node is not None
+        else ""
+    )
+    ld_sku = clean(str(ld.get("sku") or ""))
+    ld_product_id = clean(str(ld.get("productID") or ""))
+    code = ld_sku or ld_product_id or data_code
     id_node = tree.css_first("[data-product-id]")
     data_id = (
         clean(id_node.attributes.get("data-product-id") or "")
@@ -289,9 +291,10 @@ def parse_pdp_summary(html: str, url: str = "") -> PdpSummary:
         else ""
     )
     product_id = (
-        clean(str(ld.get("productID") or ""))
-        or data_id
-        or code
+        data_id
+        or data_code
+        or ld_sku
+        or ld_product_id
         or _embedded_product_id(html)
     )
     return PdpSummary(
@@ -662,6 +665,7 @@ def _targets(
         )
 
     patterns = list(cfg.categories.exclude) + list(exclude)
+    explicit_by_slug = {e.slug: e for e in entries}
     targets: list[tuple[CategoryNode, CategoryEntry]] = []
     seen: set[str] = set()
     excluded: list[str] = []
@@ -676,17 +680,14 @@ def _targets(
             expand = cfg.categories.include_children
         if expand:
             for child in tree.descendants(node):
-                candidates.append(
-                    (
-                        child,
-                        entry.model_copy(
-                            update={
-                                "slug": child.slug,
-                                "include_children": False,
-                            }
-                        ),
-                    )
+                # Açıkça yapılandırılmış alt kategori, kök genişletmesini ezer.
+                child_entry = explicit_by_slug.get(child.slug) or entry.model_copy(
+                    update={
+                        "slug": child.slug,
+                        "include_children": False,
+                    }
                 )
+                candidates.append((child, child_entry))
         for candidate, candidate_entry in candidates:
             if tree.is_excluded(candidate, patterns):
                 excluded.append(candidate.slug)

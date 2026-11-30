@@ -59,10 +59,15 @@ def expand_table(table) -> list[list[str]]:
 
 
 def parse_warranty_html(
-    html: str, category: str, scraped_at: str, url: str = URL
+    html: str,
+    category: str,
+    scraped_at: str,
+    url: str = URL,
+    stats: dict[str, int] | None = None,
 ) -> list[ProductRow]:
     tree = HTMLParser(html)
     out: list[ProductRow] = []
+    total = 0
     for table in tree.css("table"):
         grid = expand_table(table)
         hdr_idx = next(
@@ -88,6 +93,7 @@ def parse_warranty_html(
         if c_def is None or c_price is None:
             continue
         for r in grid[hdr_idx + 1 :]:
+            total += 1
             if len(r) <= max(c_def, c_price):
                 continue
             name = r[c_def]
@@ -118,6 +124,9 @@ def parse_warranty_html(
                 )
             except ValidationError:
                 log.warning("gecersiz garanti satiri: %r", r)
+    if stats is not None:
+        stats["total"] = total
+        stats["skipped"] = total - len(out)
     return out
 
 
@@ -127,9 +136,19 @@ async def scrape_warranties(
     html = await http.get(URL)
     if not html:
         report.warn("ek garanti sayfasi alinamadi")
+        report.set("warranty_rows", 0)
         return []
-    rows = parse_warranty_html(html, category, scraped_at)
+    stats: dict[str, int] = {}
+    rows = parse_warranty_html(html, category, scraped_at, stats=stats)
     report.set("warranty_rows", len(rows))
+    if (
+        stats.get("total", 0)
+        and stats.get("skipped", 0) / stats["total"] >= 0.2
+    ):
+        report.warn(
+            f"ek garanti fiyatsiz satir orani yuksek: "
+            f"{stats['skipped']}/{stats['total']}"
+        )
     if not rows:
         report.warn(
             "ek garanti tablosundan hic satir cikmadi (yapi degismis olabilir)"

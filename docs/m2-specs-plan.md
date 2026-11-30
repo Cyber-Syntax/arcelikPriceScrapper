@@ -140,7 +140,7 @@ Ana products 11 sütundur:
 ## 10. Test/kabul
 
 - 1001 KMX: 4 feature + 6 grup/43 spec.
-- 10122: 12 feature (1 boş atlanır) + 6 grup/42 spec.
+- 10122: 11 feature (12 karttan 1 boş atlanır) + 6 grup/42 spec.
 - 11. sütun JSON'u catalog.json ile aynı features/specifications.
 - JSON/Excel/CSV aynı veriyi taşır.
 - İkinci koşu 0 PDP; medya 0.

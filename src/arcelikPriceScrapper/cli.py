@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import logging
 import sys
 from datetime import UTC, datetime
@@ -208,7 +209,7 @@ async def amain(args: argparse.Namespace, cfg: Config, report: Report) -> int:
                     for path in await list_categories(
                         http,
                         cfg,
-                        args.format,
+                        fmt,
                         out_dir,
                         stamp,
                         show_all=bool(args.all),
@@ -274,7 +275,7 @@ async def amain(args: argparse.Namespace, cfg: Config, report: Report) -> int:
             report.mark_finished(code)
             if cmd in ("prices", "all", "specs"):
                 catalog = write_catalog(
-                    out_dir, products, scraped_at, stamp
+                    out_dir, products, scraped_at, stamp, partial=partial
                 )
                 print(f"yazildi: {catalog}")
             if cmd in ("campaigns", "all") and cfg.campaigns.enabled:
@@ -283,6 +284,7 @@ async def amain(args: argparse.Namespace, cfg: Config, report: Report) -> int:
                     campaigns_payload,
                     scraped_at,
                     stamp,
+                    partial=partial,
                 )
                 print(f"yazildi: {campaign_json}")
             tables: list[Table] = []
@@ -308,10 +310,22 @@ async def amain(args: argparse.Namespace, cfg: Config, report: Report) -> int:
         report.set("abort_reason", f"unexpected: {e!r}")
         code = 1
         return code
+    except KeyboardInterrupt:
+        log.error("Kesildi (Ctrl-C)")
+        report.set("abort_reason", "interrupted")
+        code = 130
+        return code
     finally:
         progress.close()
         if cmd != "list-categories":
             report.finish(out_dir / "run_report.json", code)
+
+
+def _config_hash(path: str) -> str:
+    p = Path(path)
+    if p.exists():
+        return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    return "default"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -327,6 +341,7 @@ def main(argv: list[str] | None = None) -> int:
         log.error("config okunamadi: %s", e)
         return 1
     report = Report(args.command)
+    report.set("config_hash", _config_hash(args.config))
     try:
         return asyncio.run(amain(args, cfg, report))
     except KeyboardInterrupt:

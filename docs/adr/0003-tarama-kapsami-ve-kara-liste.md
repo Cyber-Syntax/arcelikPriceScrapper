@@ -17,7 +17,7 @@ v0.3'ün "tüm yaprak slug'ları tara" yaklaşımı sahada iki sorun üretti:
 
 ## Karar
 
-1. categories.include zorunludur; boşsa hata verilir. Varsayılan tam sitemap taraması yoktur.
+1. Kategorili koşulda categories.include zorunludur; boşsa hata verilir. Yalnızca --only URL koşusunda kategori include gerekmez. Varsayılan tam sitemap taraması yoktur.
 2. Seçilen düğümün kendi listing'i taranır. include_children varsayılan false'tur; LV1 seçilip tüm alt kategoriler isteniyorsa true yapılır.
 3. categories.exclude ağaç-duyarlıdır: bir düğüm (LV1/LV2/LV3) eşleşirse kendisi ve tüm alt kategorileri kapsam dışıdır. Ad veya slug, Türkçe normalize, * glob desteklenir.
 4. Kategori kara listesi explicit ürün URL'leri için de geçerlidir (D25). force = true olan inline ürün istisnadır; --only URL manuel istisnadır. Ürün en az bir izinli kaynakta varsa dahil edilir.

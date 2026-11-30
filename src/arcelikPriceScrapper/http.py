@@ -25,10 +25,11 @@ class AbortRun(Exception):
 
 
 class RobotsRules:
-    """robots.txt `User-agent: *` grubu icin wildcard (*, $) destekli Disallow eslestirici."""
+    """robots.txt `User-agent: *` grubu icin wildcard (*, $) destekli Allow/Disallow eslestirici."""
 
     def __init__(self, text: str = ""):
-        self.rules: list[re.Pattern[str]] = []
+        self.disallow: list[re.Pattern[str]] = []
+        self.allow: list[re.Pattern[str]] = []
         self._parse(text)
 
     @staticmethod
@@ -52,14 +53,26 @@ class RobotsRules:
                 star = (star or val == "*") if prev_agent else (val == "*")
                 prev_agent = True
             else:
-                if key == "disallow" and star and val:
-                    self.rules.append(self._compile(val))
+                if star and val:
+                    if key == "disallow":
+                        self.disallow.append(self._compile(val))
+                    elif key == "allow":
+                        self.allow.append(self._compile(val))
                 prev_agent = False
 
     def allowed(self, url: str) -> bool:
         p = urlparse(url)
         path = p.path + (f"?{p.query}" if p.query else "")
-        return not any(r.match(path) for r in self.rules)
+        disallowed = [r for r in self.disallow if r.match(path)]
+        if not disallowed:
+            return True
+        allowed = [r for r in self.allow if r.match(path)]
+        if not allowed:
+            return False
+        # En spesifik (en uzun) kural kazanir; esit uzunlukta Allow kazanir.
+        best_disallow = max(disallowed, key=lambda r: len(r.pattern)).pattern
+        best_allow = max(allowed, key=lambda r: len(r.pattern)).pattern
+        return len(best_allow) >= len(best_disallow)
 
 
 class Http:
@@ -89,9 +102,10 @@ class Http:
         text = await self.get(f"{BASE}/robots.txt", check_robots=False)
         if text:
             self.robots = RobotsRules(text)
-            log.info("robots.txt: %d disallow rule", len(self.robots.rules))
+            log.info("robots.txt: %d disallow rule", len(self.robots.disallow))
         else:
-            self.report.warn("robots.txt alinamadi; kural uygulanmadi")
+            self.aborted = "robots.txt alinamadi; kural uygulanmadi (fail closed)"
+            raise AbortRun(self.aborted)
 
     async def get(self, url: str, check_robots: bool = True) -> str | None:
         assert self.session is not None
