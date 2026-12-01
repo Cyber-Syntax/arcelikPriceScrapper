@@ -297743,5 +297743,48 @@
     ],
     "cache_version": 2,
     "scraped_at": "2026-12-01T06:18:13Z"
+  },
+  "9260211100": {
+    "features": [
+      {
+        "title": "Plastik Atıkları Birlikte Azaltalım",
+        "text": "Dünyadaki toplam atığın ortalama %10’u pet şişe ve damacanalardan oluşan plastik atıklardan oluşuyor. Gelin sağlıklı su tüketerek plastik atığına hep beraber son verelim.",
+        "note": ""
+      },
+      {
+        "title": "Her An Yanınızdayız!",
+        "text": "Su arıtma cihazları düzenli olarak bakım yapılması ve filtrelerinin değişmesi gereken ürünlerdir. Abonelik sistemi sayesinde düzenli periyodlarla evinizi ziyaret ederek cihaz bakımı yapıyoruz ve filtrelerinizi yenileri ile değiştiriyoruz.",
+        "note": ""
+      },
+      {
+        "title": "Buz Yapan Su Sebili Teknolojisi",
+        "text": "Arçelik buz yapan su sebilleri; ılık ve soğuk suya hızlı erişimin yanı sıra buz hazırlama işlevini de tek cihazda bir araya getirir.",
+        "note": ""
+      }
+    ],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Çeşidi",
+        "value": "Tezgah Altı"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Filtre Adedi",
+        "value": "4"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Filtrasyon Tipi",
+        "value": "Ters Osmoz"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Filtrasyon Aşamalarının Adedi",
+        "value": "4"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-01T14:42:12Z"
   }
 }
