@@ -297372,5 +297372,376 @@
     "specifications": [],
     "cache_version": 2,
     "scraped_at": "2026-11-24T20:47:23Z"
+  },
+  "9251711100": {
+    "features": [],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Güç",
+        "value": "425 W"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Hız Kademesi Ayarı",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Turbo Özelliği",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Rengi",
+        "value": "Gri"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Çıkarma Düğmesi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Dik Saklama İmkanı",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Paslanmaz Çelik Hamur Kancası",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Bulaşık Makinesinde Yıkanabilir Aksesuarlar",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Karıştırma Çırpma Aparatları",
+        "value": "Var"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Bulaşık Makinesinde Yıkanabilir Aksesuarlar",
+        "value": "Var"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Karıştırma Çırpma Aparatları",
+        "value": "Var"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "1.24 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Yükseklik",
+        "value": "14 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "8.6 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "18 cm"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-01T06:18:13Z"
+  },
+  "7757182146": {
+    "features": [],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Serisi",
+        "value": "b300"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Rengi",
+        "value": "Siyah"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ocak Tipi",
+        "value": "İndüksiyonlu Ocak"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ocak Tipi Ve Göz Sayısı",
+        "value": "3 Gözü İndüksiyon"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Tipi",
+        "value": "Ankastre"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ocak Ekranı",
+        "value": "LED Ekran - Dokunmatik Kontrol"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Dijital Ekran",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ocak Yüzeyi",
+        "value": "Cam"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Atıl Isı Göstergesi",
+        "value": "Var"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "8.7 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "52 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "59 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Niş Boyutlar (YxGxD) (cm)",
+        "value": "hx560x490"
+      },
+      {
+        "group": "Diğer",
+        "name": "Kontrol Tipi ve Yeri",
+        "value": "Dokunmatik Kontrol / Sağ Ön"
+      },
+      {
+        "group": "Diğer",
+        "name": "Ekran Kilidi",
+        "value": "Var"
+      },
+      {
+        "group": "Diğer",
+        "name": "Sol Ön Bölme",
+        "value": "Ø180mm - 1800W"
+      },
+      {
+        "group": "Diğer",
+        "name": "Sağ Bölme",
+        "value": "Ø210mm – 2100W"
+      },
+      {
+        "group": "Diğer",
+        "name": "Her Ocak Gözü İçin Sıcaklık Ayarı",
+        "value": "9 Kademeli Ocak"
+      },
+      {
+        "group": "Diğer",
+        "name": "Zaman Programlayıcı",
+        "value": "Var"
+      },
+      {
+        "group": "Diğer",
+        "name": "Toplam Elektrik Gücü (kW)",
+        "value": "3500 W"
+      },
+      {
+        "group": "Diğer",
+        "name": "Açma / Kapama Işığı",
+        "value": "Var"
+      },
+      {
+        "group": "Diğer",
+        "name": "Genişlik",
+        "value": "60 cm"
+      },
+      {
+        "group": "Diğer",
+        "name": "Sol Arka Bölme",
+        "value": "Ø145mm - 1400W"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-01T06:18:13Z"
+  },
+  "9252141100": {
+    "features": [],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Toz Haznesi Kapasitesi",
+        "value": "0,5"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Filtre Sınıfı",
+        "value": "H12"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Filtre Tipi",
+        "value": "HEPA filtre"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Emiş Gücü",
+        "value": "150 W"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kablosuz Çalışma Süresi",
+        "value": "60 dk"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kablosuz çalışma süresi(Orta güç)",
+        "value": "30 dk"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kablosuz çalışma süresi(Yüksek güç)",
+        "value": "10 dk"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Yıkanabilir Filtre Sistemi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Batarya",
+        "value": "25.2 V"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Batarya kapasitesi",
+        "value": "2500 mA"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Batarya tipi",
+        "value": "Li-Ion"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Paspas Özelliği",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Şarj Olma Süresi",
+        "value": "4-6 saat"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Çıkarılabilir Batarya",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Temizleme Modu",
+        "value": "3"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Led Fırça",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Katlanabilir Boru",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Motor Gücü",
+        "value": "450 W"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Motor Tipi (VC)",
+        "value": "BLDC"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Duvara Monte Edilebilen Şarj aleti",
+        "value": "Var"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "2.8 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Yükseklik",
+        "value": "108.7 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "25.4 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "27.9 cm"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Torbasız Siklon Özelliği",
+        "value": "Multi siklon çok kademeli ayrıştırma"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "LED'li Güç Göstergesi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Toz Torbası Kapasitesi",
+        "value": "0.7 L"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Aksesuar Yeri",
+        "value": "on charging stand"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Parke / Halı fırçası",
+        "value": "Var"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Dar Ağızlı Uç",
+        "value": "Var"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Toz Fırçası",
+        "value": "Var"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Turbo Fırça",
+        "value": "Var"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-01T06:18:13Z"
   }
 }
