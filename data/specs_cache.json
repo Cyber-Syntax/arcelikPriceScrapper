@@ -297786,5 +297786,577 @@
     ],
     "cache_version": 2,
     "scraped_at": "2026-12-01T14:42:12Z"
+  },
+  "457100071500": {
+    "features": [
+      {
+        "title": "Prosmart Inverter Motor",
+        "text": "Özel olarak geliştirilen inverter motorumuzda standart motorlarda kullanılan fırça yapısı, mıknatıslar ile değiştirilmiştir. Bu sayede sürtünme olmadığından motorun yıpranma oranı düşer ve hem enerjiden tasarruf edilir hem de motorun ömrü uzar. Prosmart Inverter motorlu makinelerde 10 yıl motor garantisi sunulmaktadır.",
+        "note": ""
+      }
+    ],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-10",
+        "value": "Perde"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-11",
+        "value": "Gömlek"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-12",
+        "value": "Eco 40-60"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-13",
+        "value": "ColdWash"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-15",
+        "value": "Super 40°C 40'"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-5",
+        "value": "Drum Clean"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-6",
+        "value": "Download Cycle"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program-7",
+        "value": "Mini/Mini14'"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "IronFast",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Çocuk Kilidi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kapasite",
+        "value": "12 kg"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Maksimum Sıkma Devri",
+        "value": "1400 rpm"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Su Girişi",
+        "value": "Tek (Soğuk)"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Program Sayısı",
+        "value": "15"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Rengi",
+        "value": "Beyaz"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Enerji Sınıfı",
+        "value": "A"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "İkincil Fonksiyon",
+        "value": "Kırışık Önleme Fonksiyonu"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Enerji Sınıfı",
+        "value": "A -30%"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Deterjan Sistemi",
+        "value": "Var"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Buhar",
+        "value": "Buhar Terapi"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Motor Tipi",
+        "value": "ProSmart™Inverter"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Tambur Deseni",
+        "value": "Özel Tasarım Tambur Teknolojisi"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Elektronik Su Kontrol Sistemi",
+        "value": "Var"
+      },
+      {
+        "group": "Teknolojik Özellikler",
+        "name": "Bağlantı",
+        "value": "Wi-Fi"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Gösterge Tipi",
+        "value": "Dijital"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Elektronik Program Takip Göstergesi",
+        "value": "Var"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Kalan Zaman Göstergesi",
+        "value": "Var"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Zaman Programlama Özelliği",
+        "value": "0-24 Saat"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Su Taşma Emniyet Sistemi",
+        "value": "Var"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Dengesiz Yük Kontrolü",
+        "value": "Var"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Su Kesik İkazı",
+        "value": "Var"
+      },
+      {
+        "group": "Konfor ve Güvenlik",
+        "name": "Çocuk Kilidi",
+        "value": "Var"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-1",
+        "value": "Pamuklular"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-2",
+        "value": "Sentetik"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-3",
+        "value": "Delicates/Wool/HandWash"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-4",
+        "value": "Karma"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-5",
+        "value": "Drum Clean"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-6",
+        "value": "Download Cycle"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-7",
+        "value": "Mini/Mini14'"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-8",
+        "value": "Sıkma Pompa"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-9",
+        "value": "Durulama"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-10",
+        "value": "Perde"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-11",
+        "value": "Gömlek"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-12",
+        "value": "Eco 40-60"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-13",
+        "value": "ColdWash"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-14",
+        "value": "Yorgan"
+      },
+      {
+        "group": "Programlar",
+        "name": "Program-15",
+        "value": "Super 40°C 40'"
+      },
+      {
+        "group": "Performans",
+        "name": "Su Tüketimi (1 Çevrim)",
+        "value": "56 L"
+      },
+      {
+        "group": "Performans",
+        "name": "Enerji Tüketimi (100 Çevrim)",
+        "value": "38 kWh"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "79 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Yükseklik",
+        "value": "84.9 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "60 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "63 cm"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-04T20:00:08Z"
+  },
+  "7291840458": {
+    "features": [],
+    "specifications": [
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Dondurucu Çekmece Sayısı",
+        "value": "2"
+      },
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Hızlı Buz Yapma",
+        "value": "Var"
+      },
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Buz Pınarı",
+        "value": "Var"
+      },
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Dondurucu Bölme Aydınlatma Tipi",
+        "value": "LED"
+      },
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Günlük Dondurma Kapasitesi (kg/Gün)",
+        "value": "13 kg"
+      },
+      {
+        "group": "Dondurucu Bölme Özellikleri",
+        "name": "Dondurucu Bölme Hacmi (L)",
+        "value": "228 L"
+      },
+      {
+        "group": "Aksesuarlar",
+        "name": "Sebzelik Adedi",
+        "value": "2"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "iklim Sınıfı",
+        "value": "SN-T"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Yapay Zeka",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "MaxiFit",
+        "value": "Evet"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Elektrik Kesintisinde Saklama Süresi (saat)",
+        "value": "9"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Dondurucu Yeri",
+        "value": "Dondurucu Solda"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kontrol Sistemi",
+        "value": "Elektronik"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "İklim Sınıfı",
+        "value": "SN-T"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Tatil Modu",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "ProSmart™ Inverter Kompresör",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Aydınlatma",
+        "value": "Yan duvarlarda ve tavanda LED aydınlatma"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "FullFresh+ Teknolojisi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "VitaminZone Teknolojisi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ses Seviyesi",
+        "value": "35 dBA"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Toplam Hacim (L)",
+        "value": "643 L"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ses Seviyesi Sınıfı",
+        "value": "B"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "118.7 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Yükseklik",
+        "value": "182 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "71.7 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "91 cm"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "Soğutma Sistemi",
+        "value": "No Frost"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "Su Pınarı",
+        "value": "Var"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "Su Filtresi",
+        "value": "Inline"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "Soğutucu Bölme Fanı",
+        "value": "Var"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "FullFresh+ Teknolojisi",
+        "value": "Var"
+      },
+      {
+        "group": "Soğutucu Bölme Özellikleri",
+        "name": "Soğutucu Bölme Hacmi (L)",
+        "value": "415 L"
+      },
+      {
+        "group": "Tüketim Bilgileri",
+        "name": "Enerji Sınıfı",
+        "value": "E"
+      },
+      {
+        "group": "Tüketim Bilgileri",
+        "name": "Yıllık Enerji Tüketimi (kWh)",
+        "value": "353.72"
+      },
+      {
+        "group": "Tüketim Bilgileri",
+        "name": "Günlük Enerji Tüketimi (kwh/Gün)",
+        "value": "0.962"
+      },
+      {
+        "group": "Tüketim Bilgileri",
+        "name": "Günlük enerji tüketimi 16°C (kWh/24h) (EU_2021_EP)",
+        "value": "0.57"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-04T20:00:08Z"
+  },
+  "8917211100": {
+    "features": [],
+    "specifications": [
+      {
+        "group": "Genel Özellikler",
+        "name": "Güç",
+        "value": "2200 W"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kapasite",
+        "value": "1.7 L"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Rezistans Tipi",
+        "value": "Gizli"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün Rengi",
+        "value": "İnoks"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Otomatik Kapanma",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "360° Taban",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Şeffaf Su Seviye Göstergesi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Gövde Malzemesi",
+        "value": "Cam"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Tek Dokunuşla Açılabilen Kapak",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kireç Filtresi",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Ürün İçi LED Aydınlatma",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Susuz çalışmaya karşıma koruma",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "360° Dönebilen Kablosuz Kullanım",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kordonsuz Kullanım",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Kablo Sarma Yuvası",
+        "value": "Var"
+      },
+      {
+        "group": "Genel Özellikler",
+        "name": "Işıklı Açma/Kapama Düğmesi",
+        "value": "Var"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Ağırlık: Paketsiz",
+        "value": "0.9 kg"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Yükseklik",
+        "value": "21.5 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Derinlik",
+        "value": "16.5 cm"
+      },
+      {
+        "group": "Ölçüler",
+        "name": "Boyut (cm) (GxYxD)",
+        "value": "22.6 cm"
+      }
+    ],
+    "cache_version": 2,
+    "scraped_at": "2026-12-04T20:00:08Z"
   }
 }
