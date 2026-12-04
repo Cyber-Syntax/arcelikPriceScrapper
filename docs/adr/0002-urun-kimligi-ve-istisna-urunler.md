@@ -1,9 +1,10 @@
 # ADR-0002: Ürün kimliği ve istisna ürünler
 
 - Durum: Kabul edildi; ürün ID kuralı ADR-0009 ile eklendi
+- Fiyat önceliği: Superseded by ADR-0011 (2026-11-30).
 - Not: Bu ADR'deki ad kuralı görünen ad ve ID fallback'i için geçerlidir; anahtar artık ID'dir (ADR-0009).
 - Tarih: 2026-11-20
-- İlgili: PRD v0.4 bölüm 6, 7; ADR-0003, ADR-0006
+- İlgili: PRD v0.4 bölüm 6, 7; ADR-0003, ADR-0006, ADR-0011
 - Karar veren: Ürün sahibi + geliştirici
 
 ## Bağlam
@@ -30,7 +31,7 @@ Ayrıca 10-50 eski ürün hiçbir listing'de yok; yalnızca PDP'de ve fiyatsız.
 3. [[products.include]] girişinde name override varsa her zaman kazanır. Bayios adı farklıysa zorunludur.
 4. Açık ürünler URL ile tanımlanır; ilk tarama prices/all veya specs komutuyla yapılır; sonuç data/explicit_products.json cache'ine yazılır ve commit edilir.
 5. Haftalık prices/all koşusu cache'te olmayan veya fetch = "always" olan açık ürünler için ilk seferde ağ isteği atar; cache'te olanları tekrar çekmez. --refresh-explicit tümünü zorla yeniler. Fetch başarısızsa config alanlarıyla satır üretir veya uyarı verip atlar.
-6. Aynı ID tek satırda birleşir; aynı ada farklı ID'ye sahip ürünler ayrı satır kalır ve çakışma olarak raporlanır. İlk izinli kategori, ilk dolu fiyat, açık ürün specs kullanılır.
+6. Aynı ID tek satırda birleşir; aynı ada farklı ID'ye sahip ürünler ayrı satır kalır ve çakışma olarak raporlanır. İlk izinli kategori, ilk dolu fiyat, açık ürün specs kullanılır. (Fiyat önceliği ADR-0011 ile değiştirildi.)
 7. SKU eşleştirme v1 kapsamında değildir; v2'de importer değişikliği ile değerlendirilir.
 8. --only verildiğinde açık ürünler yalnızca seçili app_category kümesindeyse çıktıya girer; tam koşuda tümü girer.
 9. --only bir ürün URL'si de kabul eder; bu durumda kategori taraması atlanır ve URL doğrudan açık ürün olarak işlenir.

@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
+
+PriceSource = Literal["listing", "pdp", "cache", "manual", "warranty"]
 
 
 class ProductRow(BaseModel):
@@ -12,6 +15,8 @@ class ProductRow(BaseModel):
     price: Decimal | None = None
     discounted_price: Decimal | None = None
     kind: str = "product"  # product | warranty | explicit
+    price_source: PriceSource
+    discounted_source: PriceSource
     code: str = ""
     title: str = ""
     url: str = ""
