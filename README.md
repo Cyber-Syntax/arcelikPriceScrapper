@@ -5,7 +5,7 @@ Kısa kullanım rehberi. Ayrıntılı gereksinimler ve kararlar için docs/prd.m
 ## 0. Ne yapar?
 
 - Seçili kategori sayfalarından ürün adı, kategori, perakende fiyat ve Oliz indirimli fiyatı çeker. Kategori fiyatları her koşuda canlı listing'den alınır; cache'lenmez.
-- data/product_urls.txt içindeki açık ürün URL'lerini bir kez çekip data/explicit_products.json cache'ine yazar. Explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır; aynı ürün listing'de varsa canlı fiyat kazanır.
+- data/product_urls.txt içindeki açık ürün URL'lerini bir kez çekip data/explicit_products.json cache'ine yazar. Varsayılan live politikasında explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır; aynı ürün listing'de varsa canlı fiyat kazanır.
 - Bayios'un 11 sütunlu Excel şablonunu (Ürün ID ilk, Ürün Özellikleri JSON son) ve aynı verinin CSV'sini üretir.
 - Her koşuda out/catalog_<stamp>.json + out/catalog.json (latest) üretir; JSON varsayılan formattır.
 - Ürün anahtarı ID'dir; aynı ID birleşir, aynı ad farklı ID ise ayrı satır kalır ve raporlanır.
@@ -58,7 +58,7 @@ Test için out-test kullan; gerçek out/ klasörünü ezme.
     gh workflow run scrape.yml -f command=prices -f format=json -f refresh_explicit=true
 
    Bu koşu, kara liste ve kategori kapsamından geçen eksik explicit URL'leri ve seçili ürünlerin specs'ini çeker.
-   Workflow sonunda data/categories.json, data/explicit_products.json ve data/specs_cache.json otomatik commit edilir.
+   Workflow sonunda data/categories.json, data/explicit_products.json, data/specs_cache.json ve data/price_snapshot.json otomatik commit edilir.
    İlk koşu uzun sürebilir; timeout 360 dakikadır.
 
 4. Normal koşu:
@@ -66,7 +66,7 @@ Test için out-test kullan; gerçek out/ klasörünü ezme.
     uv run arcelikPriceScrapper prices --format json
 
    Cache'teki explicit ve specs kullanılır; --refresh-explicit yoksa tüm explicit yeniden çekilmez.
-   max_auto_fetch yalnızca cache'te olmayan explicit ürünler için sınır koyar (varsayılan 50).
+   max_auto_fetch, cache'te olmayan explicit sayısı bu eşiği aşarsa otomatik fetch yapmaz (varsayılan 50).
    Excel/CSV yedeği için --format both kullan.
 
 5. Bayios'a catalog.json veya --format both ise out/urunler_<stamp>.xlsx içindeki Ürünler sayfasını yükle.
@@ -100,7 +100,7 @@ Fiyat + ek garanti + specs + kampanya:
 
 Progress bar Actions/CI ortamında otomatik kapalıdır; loglar temiz kalır. Gerekirse --progress ile zorlanır.
 
-Fiyat logları: her kategori için "canli listing'den alindi" satırı yazılır. Koşu sonunda "fiyatlar canli cekildi" ve "fiyat guncellemesi: X guncellendi, Y degismedi, Z yeni" özeti; değişiklik yoksa "fiyatlar degismedi" mesajı görünür. Aynı ürün hem listing hem explicit ise canlı listing fiyatı kullanılır.
+Fiyat logları: her kategori için "canli listing'den alindi" satırı yazılır. Koşu sonunda "fiyatlar canli cekildi" ve "fiyat guncellemesi: X guncellendi, Y degismedi, Z yeni" özeti; değişiklik yoksa "fiyatlar degismedi" mesajı görünür. İlk snapshot'ta fiyatlı ürün sayısı ve yeni ürünler loglanır. Varsayılan live politikasında aynı ürün hem listing hem explicit ise canlı listing fiyatı kullanılır.
 
 Cache akışı:
 

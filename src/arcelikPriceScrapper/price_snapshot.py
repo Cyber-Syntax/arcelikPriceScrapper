@@ -80,6 +80,7 @@ def _record(row: ProductRow) -> dict[str, object]:
             else None
         ),
         "price_source": row.price_source,
+        "discounted_source": row.discounted_source,
     }
 
 
@@ -105,10 +106,16 @@ def _load(path: Path, report: Report) -> dict[str, dict[str, object]]:
 def _same(
     previous: dict[str, object], current: dict[str, object]
 ) -> bool:
-    return (
-        _decimal(previous.get("price")) == _decimal(current.get("price"))
-        and _decimal(previous.get("discounted_price"))
-        == _decimal(current.get("discounted_price"))
+    if _decimal(previous.get("price")) != _decimal(current.get("price")):
+        return False
+    discounted_live = (
+        previous.get("discounted_source") in LIVE_PRICE_SOURCES
+        and current.get("discounted_source") in LIVE_PRICE_SOURCES
+    )
+    if not discounted_live:
+        return True
+    return _decimal(previous.get("discounted_price")) == _decimal(
+        current.get("discounted_price")
     )
 
 
@@ -251,25 +258,21 @@ def update_price_snapshot(  # noqa: C901, PLR0912, PLR0915
     report.set("price_snapshot_updated", result.updated)
     report.set(
         "price_changes",
-        [asdict(change) for change in result.changes[:50]],
+        [asdict(change) for change in result.changes],
     )
 
-    if not previous:
-        log.info(
-            "fiyatlar canli cekildi: %d urun (%d listing, %d PDP); "
-            "ilk fiyat snapshot'i: %d fiyatli urun",
-            result.live,
-            result.listing,
-            result.pdp,
-            result.priced,
-        )
-    elif result.changed or result.new:
+    if result.changed or result.new:
         log.info(
             "fiyatlar canli cekildi: %d urun (%d listing, %d PDP)",
             result.live,
             result.listing,
             result.pdp,
         )
+        if not previous:
+            log.info(
+                "ilk fiyat snapshot'i: %d fiyatli urun",
+                result.priced,
+            )
         log.info(
             "fiyat guncellemesi: %d guncellendi, %d degismedi, %d yeni",
             result.changed,
@@ -279,7 +282,8 @@ def update_price_snapshot(  # noqa: C901, PLR0912, PLR0915
         _log_changes(result.changes[:LOG_CHANGE_LIMIT])
         if len(result.changes) > LOG_CHANGE_LIMIT:
             log.info(
-                "fiyat guncellemesi: %d degisiklik daha (rapora yazildi)",
+                "fiyat guncellemesi: %d degisiklik daha "
+                "(tamami rapora yazildi)",
                 len(result.changes) - LOG_CHANGE_LIMIT,
             )
     else:

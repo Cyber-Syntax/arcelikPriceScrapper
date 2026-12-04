@@ -22,14 +22,14 @@ from .categories import (
 )
 from .config import CategoryEntry, Config, ExplicitProduct
 from .http import BASE, AbortRun, Http
-from .models import ProductRow
+from .models import PriceSource, ProductRow
 from .price_snapshot import update_price_snapshot
 from .progress import LogHeartbeat, Progress
 from .report import Report
 
 log = logging.getLogger("scrapper.prices")
 
-AUTHORITATIVE_PRICE_SOURCES = {"listing", "pdp", "manual"}
+LIVE_PRICE_SOURCES = {"listing", "pdp"}
 
 SUFFIX = " ürün detaylarını incele"
 _NUM = re.compile(r"\d[\d.,]*")
@@ -817,12 +817,21 @@ def _explicit_rows(
             if product.discounted_price is not None
             else price_from_value(record.get("discounted_price"))
         )
-        if product.price is not None or product.discounted_price is not None:
+        fetched_now = clean(str(record.get("scraped_at") or "")) == scraped_at
+        price_source: PriceSource
+        discounted_source: PriceSource
+        if product.price is not None:
             price_source = "manual"
-        elif clean(str(record.get("scraped_at") or "")) == scraped_at:
+        elif fetched_now:
             price_source = "pdp"
         else:
             price_source = "cache"
+        if product.discounted_price is not None:
+            discounted_source = "manual"
+        elif fetched_now:
+            discounted_source = "pdp"
+        else:
+            discounted_source = "cache"
         try:
             rows.append(
                 ProductRow(
@@ -840,6 +849,7 @@ def _explicit_rows(
                     discounted_price=discounted,
                     kind="explicit",
                     price_source=price_source,
+                    discounted_source=discounted_source,
                     code=clean(str(record.get("code") or "")),
                     title=clean(str(record.get("title") or "")),
                     url=product.url,
@@ -859,64 +869,63 @@ def _explicit_rows(
     return rows
 
 
-def _merge_prices(  # noqa: C901, PLR0911, PLR0912
+def _pick_price(  # noqa: PLR0911, PLR0913
+    existing_value: Decimal | None,
+    existing_source: PriceSource,
+    row_value: Decimal | None,
+    row_source: PriceSource,
+    policy: str,
+    *,
+    explicit_row: bool,
+) -> tuple[Decimal | None, PriceSource]:
+    if policy == "cache":
+        if explicit_row and row_value is not None:
+            return row_value, row_source
+        if existing_value is None and row_value is not None:
+            return row_value, row_source
+        return existing_value, existing_source
+
+    if existing_source == "manual" and existing_value is not None:
+        return existing_value, existing_source
+    if row_source == "manual" and row_value is not None:
+        return row_value, "manual"
+
+    existing_live = existing_source in LIVE_PRICE_SOURCES
+    row_live = row_source in LIVE_PRICE_SOURCES
+    if existing_live and not row_live:
+        # Canli listing/PDP degeri varsa explicit cache onu ezemez.
+        return existing_value, existing_source
+    if row_live and not existing_live:
+        return row_value, row_source
+    if row_source == "listing" and existing_source == "pdp":
+        return row_value, row_source
+    if existing_value is None and row_value is not None:
+        return row_value, row_source
+    return existing_value, existing_source
+
+
+def _merge_prices(
     existing: ProductRow,
     row: ProductRow,
     policy: str,
 ) -> None:
-    if policy == "cache":
-        if row.kind == "explicit":
-            if row.price is not None:
-                existing.price = row.price
-                existing.price_source = row.price_source
-            if row.discounted_price is not None:
-                existing.discounted_price = row.discounted_price
-            return
-        if existing.price is None and row.price is not None:
-            existing.price = row.price
-            existing.price_source = row.price_source
-        if (
-            existing.discounted_price is None
-            and row.discounted_price is not None
-        ):
-            existing.discounted_price = row.discounted_price
-        return
-
-    if existing.price_source == "manual" and (
-        existing.price is not None or existing.discounted_price is not None
-    ):
-        return
-    if row.price_source == "manual" and (
-        row.price is not None or row.discounted_price is not None
-    ):
-        existing.price = row.price
-        existing.discounted_price = row.discounted_price
-        existing.price_source = "manual"
-        return
-
-    existing_live = existing.price_source in AUTHORITATIVE_PRICE_SOURCES
-    row_live = row.price_source in AUTHORITATIVE_PRICE_SOURCES
-    if existing_live and not row_live:
-        # Canli listing/PDP fiyati varsa explicit cache onu ezemez.
-        return
-    if row_live and not existing_live:
-        existing.price = row.price
-        existing.discounted_price = row.discounted_price
-        existing.price_source = row.price_source
-        return
-    if row.price_source == "listing" and existing.price_source == "pdp":
-        existing.price = row.price
-        existing.discounted_price = row.discounted_price
-        existing.price_source = "listing"
-        return
-    if existing.price is None and row.price is not None:
-        existing.price = row.price
-        existing.price_source = row.price_source
-    if (
-        existing.discounted_price is None
-        and row.discounted_price is not None
-    ):
-        existing.discounted_price = row.discounted_price
+    explicit_row = row.kind == "explicit"
+    existing.price, existing.price_source = _pick_price(
+        existing.price,
+        existing.price_source,
+        row.price,
+        row.price_source,
+        policy,
+        explicit_row=explicit_row,
+    )
+    existing.discounted_price, existing.discounted_source = _pick_price(
+        existing.discounted_price,
+        existing.discounted_source,
+        row.discounted_price,
+        row.discounted_source,
+        policy,
+        explicit_row=explicit_row,
+    )
 
 
 def _merge_rows(  # noqa: C901
@@ -1175,6 +1184,7 @@ async def scrape_prices(
                     price=card.price,
                     discounted_price=card.discounted,
                     price_source="listing",
+                    discounted_source="listing",
                     code=card.code,
                     title=card.title,
                     url=url,

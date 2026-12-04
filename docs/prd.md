@@ -2,7 +2,7 @@
 
 Durum: Onaylı v0.7 · Tarih: 2026-11-30 · Dil: Türkçe (kod ve kolonlar İngilizce, Excel başlıkları Türkçe)
 Önceki sürüm: v0.6 (2026-11-22). Bu sürüm canlı fiyat önceliğini, fiyat değişim snapshot'ını ve loglarını ekler.
-İlgili ADR'ler: ADR-0001 (kategori), ADR-0002 (ürün kimliği), ADR-0003 (tarama/listeler), ADR-0004 (çıktı/teslim), ADR-0005 (ek garanti kaynağı), ADR-0006 (özellikler/cache), ADR-0007 (kampanya formatı), ADR-0008 (garanti entegrasyonu/koşullar/dosya düzeni), ADR-0009 (ürün ID/blog istisnası), ADR-0010 (specs/catalog/11. sütun).
+İlgili ADR'ler: ADR-0001 (kategori), ADR-0002 (ürün kimliği), ADR-0003 (tarama/listeler), ADR-0004 (çıktı/teslim), ADR-0005 (ek garanti kaynağı), ADR-0006 (özellikler/cache), ADR-0007 (kampanya formatı), ADR-0008 (garanti entegrasyonu/koşullar/dosya düzeni), ADR-0009 (ürün ID/blog istisnası), ADR-0010 (specs/catalog/11. sütun), ADR-0011 (canlı fiyat önceliği ve snapshot).
 
 ## 0. Yönetici özeti
 
@@ -10,7 +10,7 @@ Durum: Onaylı v0.7 · Tarih: 2026-11-30 · Dil: Türkçe (kod ve kolonlar İngi
 - Kategoriler URL'nin ilk segmentinden değil, sitenin sunucu-render kategori menüsünden (nav ağacı) alınır.
 - Ürünler seçili kategori sayfalarından ve 10-50 adetlik açık ürün URL listesinden toplanır; tam sitemap taraması varsayılan değildir.
 - Eski/fiyatsız ürünler bir kez taranır, özellikleri JSON cache'e yazılır; haftalık koşu bu ürünler için tekrar istek atmaz.
-- Kategori fiyatları her koşuda canlı listing'den çekilir; explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır. Aynı ürün iki yerde varsa canlı fiyat kazanır; değişim data/price_snapshot.json ile loglanır.
+- Kategori fiyatları her koşuda canlı listing'den çekilir; varsayılan live politikasında explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır. Aynı ürün iki yerde varsa canlı fiyat kazanır; değişim data/price_snapshot.json ile loglanır.
 - Ürün anahtarı ID'dir (varsa); ID yoksa kısa ad kullanılır. Site adı kısa model adıdır; Bayios'taki adla uyuşmazsa config'te name override kullanılır.
 - Ana ürün sayfası 11 sütundur (Ürün ID, Ürün Adı, Kategori, fiyatlar, boş Bayios kolonları, Ürün Özellikleri JSON); zaman damgası dosya adında, meta sayfasında ve full/specs çıktılarındadır.
 - Ek garanti ayrı komut/dosya değildir; ürün koşusunda statik tablodan çekilip products'a eklenir. Kampanya katılım koşulları tek Excel hücresinde sırayla; kampanya dosyaları out/kampanyalar/ altında kampanya başına üretilir.
@@ -124,7 +124,7 @@ Bu bölüm, PRD kararlarının dayandığı ölçülen gerçeklerdir. Kod ve tes
 | D17 | Boş hücre "dokunma"dır. Scraper bilmediği kolona asla 0 yazmaz.                                                                                                                                                             |
 | D18 | Biten indirim elle temizlenir; scraper "temizle" işareti yazmaz.                                                                                                                                                            |
 | D19 | Importer kategoriyi yalnızca yeni üründe veya mevcut kategori boşsa yazar (I2).                                                                                                                                             |
-| D20 | Aynı ID'ye sahip ürünler tek satırda birleşir (ilk kategori, canlı fiyat; explicit cache yalnızca ürün listing'de yoksa, specs). Aynı ad farklı ID ise ayrı satır üretilir ve product_id_conflicts/duplicate_names raporlanır; ID yoksa ad anahtarı. |
+| D20 | Aynı ID'ye sahip ürünler tek satırda birleşir (ilk kategori, varsayılan live politikasında canlı fiyat; explicit cache yalnızca ürün listing'de yoksa, specs). Aynı ad farklı ID ise ayrı satır üretilir ve product_id_conflicts/duplicate_names raporlanır; ID yoksa ad anahtarı. |
 | D21 | Tam sitemap taraması varsayılan değildir. categories.include boşsa hata verilir; istenirse list-categories çıktısından include üretilir.                                                                                    |
 | D22 | Arama endpoint'i kullanılmaz (robots). İstisna ürünler yalnızca açık URL ile eklenir.                                                                                                                                       |
 | D23 | Ürün özellikleri seçili tüm ürünler için taranır (kategoriler + explicit); catalog.json ve ana products 11. sütun JSON; cache'ten okunur; medya indirilmez. |
@@ -142,7 +142,7 @@ Bu bölüm, PRD kararlarının dayandığı ölçülen gerçeklerdir. Kod ve tes
 | D35 | blog/ ilk segmentli URL'ler ve blog kategori düğümleri config'den bağımsız olarak asla taranmaz/listelenmez; force ve --only URL bu kuralı aşamaz. |
 | D36 | Specs çıktısı: catalog_<stamp>.json + catalog.json (latest) her zaman; ana products 11. sütun JSON; Excel/CSV 11 sütun yedek; ayrı _specs dosyası yok. |
 | D37 | Teknoloji metinleri .pdp-technologies .ftc-item içindeki .ftc-title + .ftc-text; br newline, small/div metni note veya text içinde parse edilir; medya/gif/resim/video indirilmez. |
-| D38 | Canlı fiyat önceliği: kategori listing fiyatı explicit cache fiyatını her zaman ezer. Explicit cache yalnızca ürün hiçbir listing'de yoksa fiyat sağlar. products.explicit_price_policy = "live" varsayılandır; "cache" yalnızca geriye dönük uyumluluk içindir. |
+| D38 | Canlı fiyat önceliği: varsayılan products.explicit_price_policy = "live" iken kategori listing fiyatı explicit cache fiyatını ezer. Explicit cache yalnızca ürün hiçbir listing'de yoksa fiyat sağlar. "cache" yalnızca geriye dönük uyumluluk içindir ve canlı fiyat kuralını kapatır. |
 | D39 | Fiyat değişim takibi: canlı fiyatlar data/price_snapshot.json ile önceki koşuya göre karşılaştırılır; değişen/değişmeyen/yeni sayıları loglanır ve run_report.json'a yazılır. Kısmi (abort) koşuda snapshot güncellenmez. |
 
 ## 5. Kategori modeli
@@ -243,7 +243,7 @@ Yeni davranış: nav ağacını okur, tek istek atar. Sonucu konsola dökmez; ou
 - Kategori kara listesi explicit URL'ler için de geçerlidir; force = true olan inline ürün istisnadır. Kategorisi bilinmeyen URL'ler kara liste varken atlanır.
 - İlk kez prices/all koşusunda (veya specs komutuyla) taranır; sonuç data/explicit_products.json dosyasına yazılır ve commit edilir.
 - Haftalık prices/all koşusu cache'te olmayan veya fetch = "always" olan açık ürünler için ilk seferde ağ isteği atar; cache'te olanları tekrar çekmez. Eksik sayısı max_auto_fetch'i aşarsa hiçbirini otomatik çekmez; --refresh-explicit tümünü zorla yeniler. Fetch başarısızsa uyarı verir; config'teki name/category/price ile satır üretir veya ürünü atlar.
-- Aynı URL/ID kategori listing'inde de görünürse explicit cache fiyatı kullanılmaz; canlı listing fiyatı kazanır ve ek PDP isteği yapılmaz. Explicit cache yalnızca listing'de olmayan ürünlerin fiyat kaynağıdır.
+- Varsayılan live politikasında aynı URL/ID kategori listing'inde de görünürse explicit cache fiyatı kullanılmaz; canlı listing fiyatı kazanır ve ek PDP isteği yapılmaz. Explicit cache yalnızca listing'de olmayan ürünlerin fiyat kaynağıdır.
 - Fiyat değişim takibi: canlı fiyatlar data/price_snapshot.json ile karşılaştırılır; değişen ürünler loglanır, değişmeyenler "fiyatlar değişmedi" özetiyle raporlanır.
 - --only verildiğinde açık ürünler yalnızca seçili app_category kümesindeyse ve kara listede değilse çıktıya girer; tam koşuda (--only yok) kara liste dışındaki tümü girer.
 - --only bir ürün URL'si de kabul eder (ör. https://www.arcelik.com.tr/10-kg-kurutma-makinesi/1001-kmx-kurutma-makinesi). Bu durumda kategori taraması atlanır; URL doğrudan açık ürün olarak işlenir ve cache'e yazılır.
@@ -296,7 +296,7 @@ Kapsam açık soru: öneri v1'de açık/explicit ürünler; seçili kategori vey
 
 ### 7.2 Çakışma ve birleştirme
 
-- Aynı ID iki URL'de görülürse tek satır üretilir: kategori ilk izinli kaynaktan, fiyat canlı kaynaktan (kategori listing'i veya bu koşuda çekilen PDP); explicit cache fiyatı yalnızca ürün listing'de yoksa kullanılır, specs açık ürün cache'inden, URL/kod full çıktısında ilk kaynaktan.
+- Aynı ID iki URL'de görülürse tek satır üretilir: kategori ilk izinli kaynaktan, varsayılan live politikasında fiyat canlı kaynaktan (kategori listing'i veya bu koşuda çekilen PDP); explicit cache fiyatı yalnızca ürün listing'de yoksa kullanılır, specs açık ürün cache'inden, URL/kod full çıktısında ilk kaynaktan.
 - Aynı ad farklı ID'lere sahipse satırlar ayrı kalır; bu birleştirme değil, ID ile ayırma kuralıdır. run_report.json'da product_id_conflicts ve duplicate_names (ilk 50) raporlanır; istenirse duplicates.txt yazılır.
 - ID yoksa ad anahtarı kullanılır; ID'siz ürün sayısı raporda missing_product_ids altında görünür (ADR-0009).
 
@@ -308,7 +308,7 @@ Kapsam açık soru: öneri v1'de açık/explicit ürünler; seçili kategori vey
 - Oliz indirimli: .prc-third içindeki ilk boş olmayan değer.
 - İkisi eşitse indirimli boş bırakılır (sahte indirim yazılmaz).
 - Kart fiyatı her koşuda canlı listing'den çekilir; fiyat cache'lenmez.
-- Aynı ürün explicit listesinde de varsa kart fiyatı explicit cache fiyatını ezer; cache fiyatı kullanılmaz.
+- Varsayılan live politikasında aynı ürün explicit listesinde de varsa kart fiyatı explicit cache fiyatını ezer; cache fiyatı kullanılmaz.
 - Kartta fiyat yoksa boş bırakılır; kategoriden gelen ürünler için PDP'ye gidilmez (istek bütçesi). Önemliyse ürün açık listeye eklenir.
 
 ### 8.2 PDP / açık ürün
@@ -529,7 +529,7 @@ Notlar:
 - Kampanya sayfası hatası: uyarı; koşu sürer.
 - Katılım Koşulları parse edilemezse hücre boş + uyarı; kampanya ürün tablosu ve dosya yine yazılır.
 - run_report.json: süre, komut, config hash, HTTP durum sayaçları, kategori bazında ürün, missing, boş fiyat, çakışma, abort nedeni, exit code.
-- Fiyat snapshot alanları: price_live_count, price_listing_count, price_pdp_count, price_changed_count, price_unchanged_count, price_new_count, price_snapshot_updated, price_changes (ilk 50).
+- Fiyat snapshot alanları: price_live_count, price_listing_count, price_pdp_count, price_changed_count, price_unchanged_count, price_new_count, price_snapshot_updated, price_changes (tüm değişiklikler).
 - Fiyat logları: her kategori için "<slug>: N urun canli listing'den alindi"; koşu sonunda "fiyatlar canli cekildi: N urun" ve "fiyat guncellemesi: X guncellendi, Y degismedi, Z yeni" veya "fiyatlar degismedi". Değişen ürünler ilk 20 için tek satır loglanır; tam liste rapora yazılır.
 - Fiyat snapshot: data/price_snapshot.json; kısmi/abort koşuda yazılmaz.
 - $GITHUB_STEP_SUMMARY özeti.

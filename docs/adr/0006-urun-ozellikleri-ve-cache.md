@@ -4,7 +4,7 @@
 - Superseded by ADR-0010 (kapsam/çıktı)
 - Tarih: 2026-11-20
 - Not: M2'de kapsam tüm seçili ürünler, çıktı catalog.json + 11. sütun oldu (ADR-0010); aşağıdaki 1/2/5/7 tarihsel karardır.
-- İlgili: PRD v0.4 bölüm 6.2, 6.4, 9.3; ADR-0002
+- İlgili: PRD v0.4 bölüm 6.2, 6.4, 9.3; ADR-0002, ADR-0011
 - Karar veren: Ürün sahibi + geliştirici
 
 ## Bağlam
@@ -18,7 +18,7 @@
 1. Özellikler yalnızca açık ürünler ([[products.include]]) için taranır.
 2. Yeni specs komutu PDP'leri çeker, özellikleri ayrıştırır ve data/explicit_products.json cache'ine yazar. M1 notu: specs ayrıştırma henüz yok; M1'de cache'te olmayan açık ürünler ilk prices koşusunda bir kez çekilir, --refresh-explicit tümünü zorlar; yalnızca ad/kategori/fiyat özeti cache'lenir.
 3. Haftalık prices/all koşusu cache'te olmayan veya fetch = "always" olan açık ürünler için ilk seferde ağ isteği atar; cache'te olanları tekrar çekmez. specs ayrıştırma M2'de; M1 cache'i okur.
-4. Cache dosyası repoya commit edilir (küçük JSON; fiyat alanı da taşıyabilir). Böylece CI ve yerel koşular aynı veriyi kullanır. Explicit cache'teki fiyat yalnızca listing'de olmayan ürünler için fallback'tir; canlı listing fiyatını ezmez.
+4. Cache dosyası repoya commit edilir (küçük JSON; fiyat alanı da taşıyabilir). Böylece CI ve yerel koşular aynı veriyi kullanır. Varsayılan products.explicit_price_policy = "live" iken explicit cache'teki fiyat yalnızca listing'de olmayan ürünler için fallback'tir; canlı listing fiyatını ezmez. Ayrıntı: ADR-0011.
 5. specs komutu seçenekleri: --only URL, --only-new, --refresh, --config, --format.
 6. Parse:
    - #pdp-features-container .feature-item

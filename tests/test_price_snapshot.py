@@ -16,6 +16,7 @@ def _row(
     *,
     product_id: str = "1",
     source: str = "listing",
+    discounted_source: str | None = None,
     url: str = "https://example.test/1",
     discounted: Decimal | None = None,
 ) -> ProductRow:
@@ -26,6 +27,7 @@ def _row(
         discounted_price=discounted,
         kind="product" if source == "listing" else "explicit",
         price_source=source,
+        discounted_source=discounted_source or source,
         url=url,
         scraped_at="2026-11-30T00:00:00Z",
     )
@@ -90,6 +92,31 @@ def test_snapshot_ignores_cached_explicit_price(tmp_path: Path) -> None:
     assert payload["products"]["1"]["price"] == "100"
 
 
+def test_snapshot_ignores_cached_discount_change(tmp_path: Path) -> None:
+    path = tmp_path / "price_snapshot.json"
+    update_price_snapshot(
+        path,
+        [_row("A", Decimal("100"), discounted=Decimal("90"))],
+        "2026-11-30T00:00:00Z",
+        Report("prices"),
+    )
+    result = update_price_snapshot(
+        path,
+        [
+            _row(
+                "A",
+                Decimal("100"),
+                discounted=Decimal("70"),
+                discounted_source="cache",
+            )
+        ],
+        "2026-11-30T01:00:00Z",
+        Report("prices"),
+    )
+    assert result.changed == 0
+    assert result.unchanged == 1
+
+
 def test_snapshot_removed_price_and_partial_run(tmp_path: Path) -> None:
     path = tmp_path / "price_snapshot.json"
     update_price_snapshot(
@@ -117,6 +144,25 @@ def test_snapshot_removed_price_and_partial_run(tmp_path: Path) -> None:
     assert partial.updated is False
     payload = json.loads(path.read_text(encoding="utf-8"))
     assert "2" not in payload["products"]
+
+
+def test_snapshot_logs_initial_baseline(
+    tmp_path: Path, caplog: logging.LogRecord
+) -> None:
+    path = tmp_path / "price_snapshot.json"
+    with caplog.at_level(logging.INFO, logger="scrapper.price_snapshot"):
+        update_price_snapshot(
+            path,
+            [_row("A", Decimal("100"))],
+            "2026-11-30T00:00:00Z",
+            Report("prices"),
+        )
+    assert "ilk fiyat snapshot'i: 1 fiyatli urun" in caplog.text
+    assert (
+        "fiyat guncellemesi: 0 guncellendi, 0 degismedi, 1 yeni"
+        in caplog.text
+    )
+    assert "fiyat eklendi: A" in caplog.text
 
 
 def test_snapshot_logs_unchanged_and_changed(
