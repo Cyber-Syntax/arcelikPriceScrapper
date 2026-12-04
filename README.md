@@ -66,7 +66,7 @@ Test için out-test kullan; gerçek out/ klasörünü ezme.
     uv run arcelikPriceScrapper prices --format json
 
    Cache'teki explicit ve specs kullanılır; --refresh-explicit yoksa tüm explicit yeniden çekilmez.
-   max_auto_fetch, cache'te olmayan explicit sayısı bu eşiği aşarsa otomatik fetch yapmaz (varsayılan 50).
+   max_auto_fetch, cache'te olmayan veya fetch = "always" olan explicit sayısı bu eşiği aşarsa otomatik fetch yapmaz (varsayılan 50).
    Excel/CSV yedeği için --format both kullan.
 
 5. Bayios'a catalog.json veya --format both ise out/urunler_<stamp>.xlsx içindeki Ürünler sayfasını yükle.

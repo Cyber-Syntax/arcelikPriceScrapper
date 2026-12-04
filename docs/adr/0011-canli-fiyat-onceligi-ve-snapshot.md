@@ -19,9 +19,11 @@ Fiyat değişimlerini görünür kılmak için koşular arasında karşılaştı
 
 ## Karar
 
-1. Kategori listing fiyatı canlıdır ve explicit cache fiyatını ezer.
-2. Explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır. Listing'de
-   fiyat yoksa boş bırakılır; cache'ten fiyat doldurulmaz.
+1. Varsayılan live politikasında kategori listing fiyatı canlıdır ve explicit cache
+   fiyatını ezer.
+2. Varsayılan live politikasında explicit cache fiyatı yalnızca ürün hiçbir listing'de
+   yoksa kullanılır. Listing'de görünen ama fiyatı olmayan üründe fiyat boş bırakılır;
+   cache'ten fiyat doldurulmaz.
 3. products.explicit_price_policy = "live" varsayılandır. "cache" yalnızca geriye dönük
    uyumluluk içindir; canlı fiyat önceliğini kapatmak için önerilmez.
 4. Fiyat ve indirimli fiyat kaynakları ayrı izlenir: price_source ve discounted_source
@@ -46,7 +48,7 @@ Olumlu:
 Olumsuz / dikkat:
 
 - Explicit-only ürünlerin fiyatı cache'ten gelir; canlı olduğu iddia edilmez.
-- Fiyatı listing'de olmayan bir ürün için cache'teki eski fiyat kullanılmaz; boş kalır.
+- Listing'de görünen ama fiyatı olmayan bir ürün için cache'teki eski fiyat kullanılmaz; fiyat boş kalır.
 - Fiyat snapshot dosyası repoya commit edilir; ilk koşudan sonra oluşur.
 
 ## Alternatifler

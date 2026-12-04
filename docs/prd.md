@@ -224,7 +224,7 @@ Yeni davranış: nav ağacını okur, tek istek atar. Sonucu konsola dökmez; ou
 4. Her hedef düğüm için listing sayfaları gezilir: /slug, ?page=1, ?page=2, ...; yeni kart gelmeyince veya 0 kart gelince durulur; max_pages sınırı uygulanır.
 5. Kartlardan ad, başlık, URL, ID/kod, hierarchy ve fiyatlar okunur. ID data-product-code; yoksa gömülü JSON products[].id/JSON-LD sku. Aynı URL birden fazla kaynakta görülürse kaynak listesi birleştirilir.
 6. Her ürün için Kategori bölüm 5.2'ye göre çözülür. Kart hierarchy hedef düğümün kendisi, alt kategorisi veya üst kategorisi değilse ürün çapraz satış sayılır ve dışlanır (out_of_scope_products); kara listedeki kaynaklar elenir; en az bir izinli kaynak kaldıysa ürün dahil edilir.
-7. Açık ürünler data/explicit_products.json cache'inden okunur; cache'te olmayan veya fetch = "always" olanlar ilk prices/all koşusunda çekilir, sonraki koşularda tekrar çekilmez. specs veya --refresh-explicit ile yenileme zorlanır. Aynı ürün kategori listing'inde de görünürse canlı listing fiyatı kullanılır; explicit cache fiyatı yalnızca listing'de olmayan ürünlerde geçerlidir.
+7. Açık ürünler data/explicit_products.json cache'inden okunur; cache'te olmayan veya fetch = "always" olanlar ilk prices/all koşusunda çekilir, sonraki koşularda tekrar çekilmez. specs veya --refresh-explicit ile yenileme zorlanır. Varsayılan live politikasında aynı ürün kategori listing'inde de görünürse canlı listing fiyatı kullanılır; explicit cache fiyatı yalnızca listing'de olmayan ürünlerde geçerlidir.
 8. Ek garanti statik tablosu aynı ürün koşusunda eklenir (ayrı komut/dosya yok). Kampanya koşulları ve kampanya dosyaları ayrı campaigns komutunda üretilir.
 9. Doğrulama: boş fiyat oranı, ID'siz ürün sayısı, aynı adda farklı ID çakışması, çakışan adlar, çözülemeyen kategoriler, listing sonuç sayısı ile parse edilen kart sayısı farkı.
 10. Çıktılar yazılır; run_report.json ve meta üretilir. 403/429 abort ise partial yazılır ve Release yapılmaz.
@@ -317,7 +317,7 @@ Kapsam açık soru: öneri v1'de açık/explicit ürünler; seçili kategori vey
 - offers.priceSpecification içindeki ListPrice = perakende.
 - ListPrice yoksa perakende = offers.price, indirimli boş.
 - Product JSON-LD yoksa fiyatlar boş.
-- PDP fiyatı explicit cache'e yazılır; sonraki koşularda yalnızca ürün listing'de yoksa kullanılır. Listing'de varsa canlı listing fiyatı kazanır.
+- PDP fiyatı explicit cache'e yazılır; varsayılan live politikasında sonraki koşularda yalnızca ürün listing'de yoksa kullanılır. Listing'de varsa canlı listing fiyatı kazanır.
 - Manuel price / discounted_price override'ı PDP'yi ezer.
 
 ### 8.3 Genel
