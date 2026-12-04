@@ -1,256 +1,142 @@
 # arcelikPriceScrapper
 
-Kısa kullanım rehberi. Ayrıntılı gereksinimler ve kararlar için docs/prd.md ve docs/adr/ altına bak.
+Arçelik sitesinden ürün fiyatlarını, ek garanti fiyatlarını, ürün özelliklerini ve kampanyaları çeker; JSON, Excel veya CSV üretir. Ayrıntılı gereksinimler için [docs/prd.md](docs/prd.md), kararlar için [docs/adr](docs/adr/) altına bak.
 
-## 0. Ne yapar?
+## Hızlı özet
 
-- Seçili kategori sayfalarından ürün adı, kategori, perakende fiyat ve Oliz indirimli fiyatı çeker. Kategori fiyatları her koşuda canlı listing'den alınır; cache'lenmez.
-- data/product_urls.txt içindeki açık ürün URL'lerini bir kez çekip data/explicit_products.json cache'ine yazar. Varsayılan live politikasında explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır; aynı ürün listing'de varsa canlı fiyat kazanır.
-- Bayios'un 11 sütunlu Excel şablonunu (Ürün ID ilk, Ürün Özellikleri JSON son) ve aynı verinin CSV'sini üretir.
-- Her koşuda out/catalog_<stamp>.json + out/catalog.json (latest) üretir; JSON varsayılan formattır.
-- Ürün anahtarı ID'dir; aynı ID birleşir, aynı ad farklı ID ise ayrı satır kalır ve raporlanır.
-- Ek garanti ürün koşusunda ürünlerle birlikte gelir (ayrı komut/dosya yok); kampanyalar out/kampanyalar/ altında kampanya JSON'u üretir (kampanya başına Excel/CSV dosya düzeni M3'te).
+- Kategori fiyatları her koşuda canlı listing'den alınır; fiyat cache'lenmez.
+- `data/product_urls.txt` içindeki açık/eski ürün URL'leri bir kez çekilir, sonra cache'ten kullanılır.
+- Varsayılan live politikasında listing'de bulunan ürünün canlı fiyatı explicit cache fiyatını ezer.
+- Ek garanti ayrı komut değildir; fiyat koşusunda ürünlerle birlikte gelir.
+- Specs (teknik özellikler) cache'lenir; normalde yalnızca yeni ürünler için PDP'ye gidilir.
+- Varsayılan çıktı JSON'dur. Excel/CSV için `--format both` kullan.
+- GitHub Actions her ayın 1'i ve 15'inde 03:00'te çalışır; manuel de tetiklenebilir.
 
-## 1. Hızlı test (Bayios'a dokunmadan)
+## Hızlı kullanım
 
 Kurulum:
 
-    uv sync
+```bash
+uv sync
+```
 
-Testler:
+### En sık kullanılanlar
 
-    uv run pytest --no-cov
+```bash
+# Tek kategori: JSON + Excel/CSV
+uv run arcelikPriceScrapper prices --only buzdolabi --format both
 
-Kategori listesini dosyaya yaz:
+# Tüm seçili kategoriler: fiyat + ek garanti + specs
+uv run arcelikPriceScrapper prices --format both
 
-    uv run arcelikPriceScrapper list-categories
+# Fiyat + ek garanti + specs + kampanya
+uv run arcelikPriceScrapper all --format both
 
-Bu komut out/categories.txt ve out/categories.toml dosyalarını üretir.
+# Sadece kampanyalar
+uv run arcelikPriceScrapper campaigns
 
-Tek kategoriyi test et:
+# Specs cache'ini yenile (fiyat taraması da yapılır)
+uv run arcelikPriceScrapper specs --refresh-specs --format json
 
-    uv run arcelikPriceScrapper prices --only buzdolabi --format both --out-dir out-test
+# Tek ürün URL'si ile hızlı test
+uv run arcelikPriceScrapper prices \
+  --only https://www.arcelik.com.tr/10-kg-kurutma-makinesi/1001-kmx-kurutma-makinesi \
+  --format json --out-dir out-test
 
-Tek ürünü test et:
+# Kategori listesini ve slug'ları çıkar
+uv run arcelikPriceScrapper list-categories
+```
 
-    uv run arcelikPriceScrapper prices --only https://www.arcelik.com.tr/10-kg-kurutma-makinesi/1001-kmx-kurutma-makinesi --format csv --out-dir out-test
+### Hangi komut ne çeker?
 
-Beklenen çıktı out-test/ altında:
+| Komut | Fiyat | Ek garanti | Specs | Kampanya |
+| --- | --- | --- | --- | --- |
+| `prices` | ✅ | ✅ | ✅ (cache + eksikler) | ❌ |
+| `all` | ✅ | ✅ | ✅ (cache + eksikler) | ✅ |
+| `campaigns` | ❌ | ❌ | ❌ | ✅ |
+| `specs` | ✅ | ❌ | ✅ (yenileme) | ❌ |
 
-- catalog_<YYYYMMDD-HHMMSS>.json (her zaman)
-- catalog.json (latest kopya)
-- urunler_YYYYMMDD-HHMMSS.xlsx (--format excel/both)
-- urunler_YYYYMMDD-HHMMSS_products.csv (--format csv/both)
-- urunler_YYYYMMDD-HHMMSS_products_full.csv (--full ile)
-- urunler_YYYYMMDD-HHMMSS_meta.csv
-- run_report.json
+**Fiyat + kampanya** için ya `all` kullan ya da iki komutu ayrı çalıştır:
 
-Test için out-test kullan; gerçek out/ klasörünü ezme.
+```bash
+uv run arcelikPriceScrapper prices --format both
+uv run arcelikPriceScrapper campaigns
+```
 
-## 2. Tüm ürünleri çekip Bayios'ta kullanmak
+## Detaylar
 
-1. config.toml içindeki [[categories.include]] listesini istediğin kategorilerle düzenle.
-   Kategori slug'larını out/categories.toml içinden kopyalayabilirsin.
-2. data/product_urls.txt içine özel/eski ürün URL'lerini her satıra bir URL olarak koy.
-   # ile başlayan satırlar yorumdur.
-3. İlk cache doldurmayı Actions'ta yap (tek sefer):
+### Fiyatlar
 
-    gh workflow run scrape.yml -f command=prices -f format=json -f refresh_explicit=true
+- Kategori fiyatları her koşuda canlı listing'den okunur.
+- Explicit ürün fiyatı, ürün hiçbir listing'de yoksa cache'ten kullanılır.
+- Aynı ürün hem listing'de hem explicit cache'te varsa canlı listing fiyatı kazanır.
+- Fiyat koşusunda `data/price_snapshot.json` güncellenir; loglarda kaç fiyatın değiştiği/güncel kaldığı görünür.
+- Kartta fiyat yoksa boş bırakılır; kategoriden gelen ürün için ayrıca PDP'ye gidilmez.
 
-   Bu koşu, kara liste ve kategori kapsamından geçen eksik explicit URL'leri ve seçili ürünlerin specs'ini çeker.
-   Workflow sonunda data/categories.json, data/explicit_products.json, data/specs_cache.json ve data/price_snapshot.json otomatik commit edilir.
-   İlk koşu uzun sürebilir; timeout 360 dakikadır.
+### Specs ne işe yarar?
 
-4. Normal koşu:
+- PDP'den teknik özellikler ve teknoloji metinleri çekilir.
+- `catalog.json` içinde ve ana Excel/CSV sayfasının **11. sütununda** `Ürün Özellikleri (JSON)` olarak yer alır.
+- Specs cache'i `data/specs_cache.json` dosyasındadır; medya/görsel indirilmez.
+- Normal koşuda cache kullanılır. Tüm ürünlerin specs'ini baştan çekmek için `specs --refresh-specs` çalıştır.
+- `prices` ve `all` zaten specs hattını çalıştırır; ayrıca specs komutuna gerek yoktur.
 
-    uv run arcelikPriceScrapper prices --format json
+### `--refresh-explicit` ne işe yarar?
 
-   Cache'teki explicit ve specs kullanılır; --refresh-explicit yoksa tüm explicit yeniden çekilmez.
-   max_auto_fetch, cache'te olmayan veya fetch = "always" olan explicit sayısı bu eşiği aşarsa otomatik fetch yapmaz (varsayılan 50).
-   Excel/CSV yedeği için --format both kullan.
+- `data/product_urls.txt` içine elle eklenen eski/özel ürün URL'lerini yönetir.
+- İlk doldurmada bu URL'ler PDP'den çekilir ve `data/explicit_products.json` cache'ine yazılır.
+- Sonraki normal koşularda cache kullanılır; ağ isteği atılmaz.
+- `--refresh-explicit` cache'teki tüm explicit ürünleri yeniden çeker. 2300 ürün için ağırdır; schedule'da kullanma.
+- `max_auto_fetch` (varsayılan 50), cache'te olmayan **veya** `fetch = "always"` olan explicit ürün sayısı bu eşiği aşarsa otomatik fetch yapmaz. İlk büyük dolum için `refresh_explicit=true` kullan.
 
-5. Bayios'a catalog.json veya --format both ise out/urunler_<stamp>.xlsx içindeki Ürünler sayfasını yükle.
-   Ana sayfa 11 sütundur: Ürün ID, Ürün Adı, Kategori, 2 fiyat, 5 boş Bayios kolonu ve Ürün Özellikleri (JSON).
-   Ürün ID kart/PDP'den gelir; garanti satırlarında boştur. Fiziksel Stok/Alış/Kredi/Nakit/Aktif Kampanya boş bırakılır.
-   Özellikler tüm seçili ürünler için PDP'den çekilir; catalog_<stamp>.json ayrıca tüm kataloğu taşır.
-   Zaman damgası dosya adında, Meta sayfasında ve products_full çıktısındadır.
-   Ek garanti ayrı komut değildir; prices/all koşusunda ürünlerle birlikte gelir.
+### Kategoriler ve kara liste
 
-Not: --refresh-explicit yalnızca ilk cache doldurma içindir; normal schedule'da kullanılmaz. İlk dolum Actions'ta 360 dakika timeout ile yapılır.
+- `config.toml` içindeki `[[categories.include]]` listesi taranacak kategorileri belirler.
+- `out/categories.toml` dosyasındaki hazır blokları config'e kopyalayabilirsin.
+- `categories.exclude` ağaç-duyarlıdır: kapatılan kategorinin alt kategorileri de kapanır.
+- Kara liste explicit URL'ler için de geçerlidir; `force = true` olan inline ürün istisnadır.
+- `blog/` URL'leri ve blog kategori düğümleri hiçbir zaman alınmaz.
 
-## 3. GitHub Actions
+### Çıktılar
 
-Mevcut workflow:
+`out/` altında:
+
+- `catalog_<zaman>.json` ve `catalog.json` (latest)
+- `urunler_<zaman>.xlsx` (`--format excel|both`)
+- `urunler_<zaman>_products.csv` (`--format csv|both`)
+- `urunler_<zaman>_products_full.csv` (`--full`)
+- `run_report.json`
+- `kampanyalar/kampanyalar_<zaman>.json` ve `kampanyalar/campaigns.json`
+
+JSON her zaman yazılır. Excel/CSV ana sayfa Bayios'un 11 sütunlu şablonudur: Ürün ID, Ürün Adı, Kategori, 2 fiyat, 5 boş kolon, Ürün Özellikleri JSON.
+
+### GitHub Actions
 
 - Schedule: her ayın 1'i ve 15'i, 03:00 Europe/Istanbul.
-- Manuel: Actions ekranından workflow_dispatch veya gh ile.
-- Workflow sonunda categories/explicit/specs/price_snapshot cache'leri otomatik commit edilir.
+- Workflow sonunda `categories/explicit/specs/price_snapshot` cache'leri otomatik commit edilir.
 
-Tüm kategorileri manuel çalıştırma:
+```bash
+# Tek kategori
+gh workflow run scrape.yml -f command=prices -f only=buzdolabi -f format=both
 
-    gh workflow run scrape.yml -f command=prices -f format=both
+# Fiyat + garanti + specs + kampanya
+gh workflow run scrape.yml -f command=all -f format=both
 
-Tek kategori:
+# Specs yenile
+gh workflow run scrape.yml -f command=specs -f refresh_specs=true -f format=json
 
-    gh workflow run scrape.yml -f command=prices -f only=buzdolabi -f format=both
+# İlk explicit cache dolumu (tek sefer)
+gh workflow run scrape.yml -f command=prices -f refresh_explicit=true -f format=json
+```
 
-Fiyat + ek garanti + specs + kampanya:
+### Test
 
-    gh workflow run scrape.yml -f command=all -f format=both
+```bash
+uv run pytest --no-cov
+```
 
-Progress bar Actions/CI ortamında otomatik kapalıdır; loglar temiz kalır. Gerekirse --progress ile zorlanır.
+### Belgeler
 
-Fiyat logları: her kategori için "canli listing'den alindi" satırı yazılır. Koşu sonunda "fiyatlar canli cekildi" ve "fiyat guncellemesi: X guncellendi, Y degismedi, Z yeni" özeti; değişiklik yoksa "fiyatlar degismedi" mesajı görünür. İlk snapshot'ta fiyatlı ürün sayısı ve yeni ürünler loglanır. Varsayılan live politikasında aynı ürün hem listing hem explicit ise canlı listing fiyatı kullanılır.
-
-Cache akışı:
-
-1. İlk doldurma: refresh_explicit=true ile manuel Actions koşusu.
-2. Workflow çıkışında data/categories.json, data/explicit_products.json, data/specs_cache.json ve data/price_snapshot.json otomatik commit edilir.
-3. Sonraki schedule koşuları refresh_explicit=false ile cache'i kullanır.
-4. 2300 explicit ilk dolumda çekilir; sonra tekrar çekilmez.
-
-İlk koşu 360 dakika timeout'a sahiptir; 90 dakika 2300 ürün + specs için yetmez.
-
-## 3.1 Kampanya çıktısı
-
-campaigns veya all komutu artık kampanya JSON'u üretir:
-
-- out/kampanyalar/kampanyalar_<stamp>.json
-- out/kampanyalar/campaigns.json (latest)
-- JSON: id, name, category, url, date_text, start_date, end_date, conditions[], products[] (name, product_id, relationship, required_quantity), product_count, scraped_at.
-- Katılım Koşulları JSON'da liste; Excel'de tek hücre.
-- Ürünler: İlişki Türü = İlgili ürün; Gerekli Adet boş; URL/fiyat yok.
-- Kampanya adı Bayios'ta ayrıca girilir.
-
-Kampanya başına Excel/CSV dosya düzeni Hâlâ M3'te bekliyor; JSON desteği hazır. Ayrıntı: docs/bayios-entegrasyon.md.
-
-## 3.2 Ürün özellikleri (M2)
-
-- Tüm seçili ürünler için PDP'den teknik özellikler + ftc-text teknoloji metinleri çekilir.
-- Her koşuda out/catalog_<stamp>.json + out/catalog.json (latest) yazılır; ana products 11. sütununda Ürün Özellikleri (JSON) bulunur.
-- Varsayılan format json'dur; Excel/CSV için --format excel|csv|both kullan.
-- Specs cache: data/specs_cache.json; yenilemek için --refresh-specs.
-- Medya/gif/resim/video indirilmez; sadece metin.
-
-## 4. Kategori kopyalama ve nvim gc
-
-out/categories.toml içinde:
-
-- Başlık/yol satırları ## ile başlar.
-- TOML satırları tek # ile başlar.
-
-Bir bloğu seçip config.toml'a yapıştırıp gc ile yorumları açarsan:
-
-- ## başlık satırları # olarak kalır (yorum kalır).
-- # [[categories.include]], # slug, # app_category satırları aktif TOML olur.
-
-Örnek:
-
-    ## [L2] Beyaz Eşya > Kurutma Makinesi [config]
-    # [[categories.include]]
-    # slug = "kurutma-makinesi"
-    # app_category = "Kurutma Makinesi"
-
-Tüm dosyayı config.toml'a yapıştırma; sadece istediğin blokları kopyala.
-
-## 5. Kara liste ve ürün listesi (önemli)
-
-- categories.exclude ağaç-duyarlıdır. Bir kategoriyi kapatınca alt kategorileri de kapanır.
-- Kara liste explicit URL'ler için de geçerlidir. data/product_urls.txt içindeki bir URL,
-  kategorisi kara listedeyse çekilmez ve çıktıya girmez.
-- Kategorisi URL'den veya cache'ten çözülemeyen explicit URL'ler, kara liste varsa
-  güvenli tarafta kalır ve atlanır. Bunları almak için inline app_category ver veya force = true kullan.
-- İstisna: config.toml içinde inline [[products.include]] bloğunda force = true olan ürün
-  kara listeye rağmen dahil edilir.
-- --only URL manuel istisnadır; o tek URL kara listede olsa bile işlenir.
-- missing.txt'i data/product_urls.txt içine yapıştırıp sadece istemediğin kategorileri
-  categories.exclude içine yazabilirsin. Kara liste artık ürün listesinden önce gelir.
-- Kara liste boşsa explicit URL'lerin tümü seçilir; yine de max_auto_fetch sınırı vardır.
-- blog/ ile başlayan URL'ler ve blog kategori düğümleri config'den bağımsız olarak asla alınmaz; force ve --only URL bu kuralı aşamaz. categories.txt/toml'da blog görünmez.
-
-Örnek inline istisna:
-
-    [[products.include]]
-    url = "https://www.arcelik.com.tr/..."
-    force = true
-
-## 5.1 Progress bar
-
-- Terminal (TTY) ise otomatik açılır.
-- GitHub Actions, CI veya TTY olmayan ortamda otomatik kapalıdır; loglar temiz kalır.
-- Zorla açmak için --progress, kapatmak için --no-progress kullan.
-
-Örnek görünüm:
-
-    [##########----------] 3/7 kategoriler | 120 urun | 12s | kurutma-makinesi sayfa 2
-
-## 6. Config hızlı bakış
-
-    [categories]
-    include_children = false
-    exclude = ["tablet", "cep-telefonu", "bilgisayar", ...]
-
-    [[categories.include]]
-    slug = "kurutma-makinesi"
-    # app_category = "Kurutma Makinesi"
-
-    [products]
-    include_file = "data/product_urls.txt"
-    max_auto_fetch = 50
-    explicit_price_policy = "live"  # live | cache
-
-    [cache]
-    categories_file = "data/categories.json"
-    explicit_file = "data/explicit_products.json"
-    specs_file = "data/specs_cache.json"
-    price_snapshot_file = "data/price_snapshot.json"
-
-    [campaigns]
-    enabled = true
-
-    [warranties]
-    enabled = true      # prices/all icinde; ayri komut yok
-
-    [output]
-    format = "json"     # json | excel | csv | both (json her zaman)
-
-## 7. Sık kullanılan komutlar
-
-    # Kategori dosyaları
-    uv run arcelikPriceScrapper list-categories
-
-    # Tek kategori
-    uv run arcelikPriceScrapper prices --only buzdolabi --format both
-
-    # Tek ürün URL'si
-    uv run arcelikPriceScrapper prices --only https://www.arcelik.com.tr/...
-
-    # Kategori + o kategorinin açık ürünlerini zorla yenile
-    uv run arcelikPriceScrapper prices --only kurutma-makinesi --refresh-explicit
-
-    # Tüm config kategorileri + cache
-    uv run arcelikPriceScrapper prices --format both --full
-
-    # Sadece specs yenile (tum secili urunler)
-    uv run arcelikPriceScrapper specs --refresh-specs --format json
-
-    # Kampanyalar (out/kampanyalar/ altinda kampanya basina dosya)
-    uv run arcelikPriceScrapper campaigns
-
-    # Hepsi: urunler + ek garanti + specs + kampanyalar
-    uv run arcelikPriceScrapper all --format both
-
-## 8. Test
-
-    uv run pytest --no-cov
-
-## 9. Belgeler
-
-- docs/prd.md
-- docs/milestone-plan.md
-- docs/m2-specs-plan.md
-- docs/bayios-entegrasyon.md
-- docs/spec.md
-- docs/adr/0008-garanti-kosullar-dosya-duzeni.md
-- docs/adr/0009-urun-id-ve-blog-istisnasi.md
-- docs/adr/0010-specs-json-ve-11-sutun.md
+- [docs/prd.md](docs/prd.md)
+- [docs/adr](docs/adr/)
+- [docs/bayios-entegrasyon.md](docs/bayios-entegrasyon.md)
