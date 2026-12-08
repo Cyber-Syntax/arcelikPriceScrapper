@@ -10,7 +10,7 @@ Arçelik sitesinden ürün fiyatlarını, ek garanti fiyatlarını, ürün özel
 - Ek garanti ayrı komut değildir; fiyat koşusunda ürünlerle birlikte gelir.
 - Specs (teknik özellikler) cache'lenir; normalde yalnızca yeni ürünler için PDP'ye gidilir.
 - Varsayılan çıktı JSON'dur. Excel/CSV için `--format both` kullan.
-- GitHub Actions her ayın 1'i ve 15'inde 03:00'te çalışır; manuel de tetiklenebilir.
+- GitHub Actions yalnızca manuel tetiklenir; otomatik zamanlanmış koşu yoktur.
 
 ## Hızlı kullanım
 
@@ -86,7 +86,7 @@ uv run arcelikPriceScrapper campaigns
 - `data/product_urls.txt` içine elle eklenen eski/özel ürün URL'lerini yönetir.
 - İlk doldurmada bu URL'ler PDP'den çekilir ve `data/explicit_products.json` cache'ine yazılır.
 - Sonraki normal koşularda cache kullanılır; ağ isteği atılmaz.
-- `--refresh-explicit` cache'teki tüm explicit ürünleri yeniden çeker. 2300 ürün için ağırdır; schedule'da kullanma.
+- `--refresh-explicit` cache'teki tüm explicit ürünleri yeniden çeker. 2300 ürün için ağırdır; normal koşularda kullanma.
 - `max_auto_fetch` (varsayılan 50), cache'te olmayan **veya** `fetch = "always"` olan explicit ürün sayısı bu eşiği aşarsa otomatik fetch yapmaz. İlk büyük dolum için `refresh_explicit=true` kullan.
 
 ### Kategoriler ve kara liste
@@ -112,7 +112,7 @@ JSON her zaman yazılır. Excel/CSV ana sayfa Bayios'un 11 sütunlu şablonudur:
 
 ### GitHub Actions
 
-- Schedule: her ayın 1'i ve 15'i, 03:00 Europe/Istanbul.
+- Zamanlanmış (cron) koşu yoktur; workflow Actions ekranından veya `gh` ile manuel tetiklenir.
 - Workflow sonunda `categories/explicit/specs/price_snapshot` cache'leri otomatik commit edilir.
 
 ```bash

@@ -1,22 +1,22 @@
 # PRD: Arçelik Fiyat Scraper (arcelikPriceScrapper)
 
-Durum: Onaylı v0.7 · Tarih: 2026-11-30 · Dil: Türkçe (kod ve kolonlar İngilizce, Excel başlıkları Türkçe)
-Önceki sürüm: v0.6 (2026-11-22). Bu sürüm canlı fiyat önceliğini, fiyat değişim snapshot'ını ve loglarını ekler.
-İlgili ADR'ler: ADR-0001 (kategori), ADR-0002 (ürün kimliği), ADR-0003 (tarama/listeler), ADR-0004 (çıktı/teslim), ADR-0005 (ek garanti kaynağı), ADR-0006 (özellikler/cache), ADR-0007 (kampanya formatı), ADR-0008 (garanti entegrasyonu/koşullar/dosya düzeni), ADR-0009 (ürün ID/blog istisnası), ADR-0010 (specs/catalog/11. sütun), ADR-0011 (canlı fiyat önceliği ve snapshot).
+Durum: Onaylı v0.8 · Tarih: 2026-12-08 · Dil: Türkçe (kod ve kolonlar İngilizce, Excel başlıkları Türkçe)
+Önceki sürüm: v0.7 (2026-11-30). Bu sürüm zamanlanmış GitHub Actions koşularını kaldırır; scrape yalnızca manuel tetiklenir.
+İlgili ADR'ler: ADR-0001 (kategori), ADR-0002 (ürün kimliği), ADR-0003 (tarama/listeler), ADR-0004 (çıktı/teslim), ADR-0005 (ek garanti kaynağı), ADR-0006 (özellikler/cache), ADR-0007 (kampanya formatı), ADR-0008 (garanti entegrasyonu/koşullar/dosya düzeni), ADR-0009 (ürün ID/blog istisnası), ADR-0010 (specs/catalog/11. sütun), ADR-0011 (canlı fiyat önceliği ve snapshot), ADR-0012 (zamanlanmış koşuların kaldırılması).
 
 ## 0. Yönetici özeti
 
 - Çıktı, Bayios'un 11 sütunlu Excel şablonuna uyar (Ürün ID ilk, Ürün Özellikleri JSON son sütun); CSV aynı şemayla üretilir.
 - Kategoriler URL'nin ilk segmentinden değil, sitenin sunucu-render kategori menüsünden (nav ağacı) alınır.
 - Ürünler seçili kategori sayfalarından ve 10-50 adetlik açık ürün URL listesinden toplanır; tam sitemap taraması varsayılan değildir.
-- Eski/fiyatsız ürünler bir kez taranır, özellikleri JSON cache'e yazılır; haftalık koşu bu ürünler için tekrar istek atmaz.
+- Eski/fiyatsız ürünler bir kez taranır, özellikleri JSON cache'e yazılır; normal koşu bu ürünler için tekrar istek atmaz.
 - Kategori fiyatları her koşuda canlı listing'den çekilir; varsayılan live politikasında explicit cache fiyatı yalnızca ürün hiçbir listing'de yoksa kullanılır. Aynı ürün iki yerde varsa canlı fiyat kazanır; değişim data/price_snapshot.json ile loglanır.
 - Ürün anahtarı ID'dir (varsa); ID yoksa kısa ad kullanılır. Site adı kısa model adıdır; Bayios'taki adla uyuşmazsa config'te name override kullanılır.
 - Ana ürün sayfası 11 sütundur (Ürün ID, Ürün Adı, Kategori, fiyatlar, boş Bayios kolonları, Ürün Özellikleri JSON); zaman damgası dosya adında, meta sayfasında ve full/specs çıktılarındadır.
 - Ek garanti ayrı komut/dosya değildir; ürün koşusunda statik tablodan çekilip products'a eklenir. Kampanya katılım koşulları tek Excel hücresinde sırayla; kampanya dosyaları out/kampanyalar/ altında kampanya başına üretilir.
 - Ürün ID'si kart/PDP'den okunur ve ana products sayfasında ilk sütundadır; blog/ ilk segmentli URL'ler ve blog kategori düğümleri config'den bağımsız olarak asla alınmaz.
 - Çıktı adları: ürünler urunler_<YYYYMMDD-HHMMSS>, kampanyalar kampanya-<YYYYMMDD-HHMMSS>-<kampanya-adı>.
-- Teslim: GitHub Actions (haftalık + manuel dispatch) → artifact + GitHub Release (data-latest).
+- Teslim: GitHub Actions (yalnızca manuel dispatch) → artifact + GitHub Release (data-latest).
 
 ### 0.1 v0.3'ten değişenler
 
@@ -54,7 +54,7 @@ Durum: Onaylı v0.7 · Tarih: 2026-11-30 · Dil: Türkçe (kod ve kolonlar İngi
 
 ## 1. Amaç
 
-arcelik.com.tr üzerindeki ürün fiyatlarını, ek garanti fiyatlarını ve kampanyaları Excel/CSV olarak dışa aktaran; GitHub Actions'ta haftalık ve manuel çalışabilen; çıktısı PostgreSQL kullanan Bayios uygulamasının "Excel içe aktar" ekranına elle yüklenebilen bir araç.
+arcelik.com.tr üzerindeki ürün fiyatlarını, ek garanti fiyatlarını ve kampanyaları Excel/CSV olarak dışa aktaran; GitHub Actions'ta yalnızca manuel çalışabilen; çıktısı PostgreSQL kullanan Bayios uygulamasının "Excel içe aktar" ekranına elle yüklenebilen bir araç.
 
 Veri yalnızca sahibinin kendi uygulamasında kullanılır. Scraper, Bayios veritabanına doğrudan yazmaz.
 
@@ -144,6 +144,7 @@ Bu bölüm, PRD kararlarının dayandığı ölçülen gerçeklerdir. Kod ve tes
 | D37 | Teknoloji metinleri .pdp-technologies .ftc-item içindeki .ftc-title + .ftc-text; br newline, small/div metni note veya text içinde parse edilir; medya/gif/resim/video indirilmez. |
 | D38 | Canlı fiyat önceliği: varsayılan products.explicit_price_policy = "live" iken kategori listing fiyatı explicit cache fiyatını ezer. Explicit cache yalnızca ürün hiçbir listing'de yoksa fiyat sağlar. "cache" yalnızca geriye dönük uyumluluk içindir ve canlı fiyat kuralını kapatır. |
 | D39 | Fiyat değişim takibi: canlı fiyatlar data/price_snapshot.json ile önceki koşuya göre karşılaştırılır; değişen/değişmeyen/yeni sayıları loglanır ve run_report.json'a yazılır. Kısmi (abort) koşuda snapshot güncellenmez. |
+| D40 | GitHub Actions zamanlaması kaldırıldı; scrape yalnızca workflow_dispatch (ve opsiyonel issues scrape:<slug>) ile manuel tetiklenir. |
 
 ## 5. Kategori modeli
 
@@ -417,7 +418,7 @@ Kurallar:
 
 - --only/--exclude config'i ezer; --only slug, ad veya ürün URL'si kabul eder.
 - --only boşsa config include kullanılır; ikisi de boşsa hata.
-- Açık ürünler için haftalık koşu ağ isteği atmaz; specs komutu atar.
+- Açık ürünler için normal koşu ağ isteği atmaz; specs komutu atar.
 - ID'siz ürünler raporda sayılır; aynı adda farklı ID varsa product_id_conflicts uyarısı yazılır.
 - warranties komutu yoktur; ek garanti prices/all içinde ürünlerle birlikte çekilir.
 - all = prices (specs dahil) + campaigns. specs komutu ayrıca specs cache'ini yeniler.
@@ -511,7 +512,7 @@ Notlar:
 - exclude ağaç-duyarlıdır; bilgisayar yazınca Laptop/Tablet/Masaüstü de gider.
 - include_children varsayılan false; LV1 seçip tüm altını istiyorsan true yap.
 - app_category yalnızca istisnalar için (TV, eski Bayios adı) kullanılır.
-- products.include ve include_file cache'te yoksa ilk haftalık koşuda bir kez çekilir; sonra cache'ten okunur. fetch = "always" her koşuda çeker. --only kategori verildiğinde yalnızca o kategoriye ait açık ürünler çekilir; diğerleri atlanır.
+- products.include ve include_file cache'te yoksa ilk normal koşuda bir kez çekilir; sonra cache'ten okunur. fetch = "always" her koşuda çeker. --only kategori verildiğinde yalnızca o kategoriye ait açık ürünler çekilir; diğerleri atlanır.
 
 ## 12. Hata yönetimi, log ve rapor
 
@@ -537,9 +538,9 @@ Notlar:
 ## 13. GitHub Actions ve teslim
 
 - Tetikleyiciler:
-  - schedule: her ayın 1'i ve 15'i, 03:00 Europe/Istanbul (timezone destekli).
-  - workflow_dispatch: command (prices|all|specs|campaigns|list-categories), only, format, refresh_explicit.
+  - workflow_dispatch: command (prices|all|specs|campaigns|list-categories), only, format, refresh_explicit, refresh_specs.
   - issues: labeled scrape:<slug> opsiyonel; yalnızca yazma yetkisi olanlar; issue gövdesi parse edilmez.
+  - schedule/cron kaldırıldı (ADR-0012); otomatik zamanlanmış koşu yok.
 - concurrency: tek koşu; cancel-in-progress false.
 - permissions: contents: write (Release için), actions: read.
 - timeout-minutes: 360 (ilk tam koşu); hedef süre cache sonrası < 30 dk.
@@ -548,9 +549,9 @@ Notlar:
 - Manuel: gh workflow run scrape.yml -f command=prices -f only=kurutma-makinesi -f format=both
 - Public repo notları:
   - Release ve artifact herkese görünür; fiyatlar zaten sitede public. Yine de iş verisi sayılıyorsa private repo/self-hosted düşünülmeli.
-  - 60 gün hareketsizlikte zamanlanmış workflow kapanır; düzenli commit veya elle koşu.
+  - Zamanlanmış workflow yoktur; koşular manuel tetiklenir.
   - Public repolarda Actions dakikası sınırsız; hosted runner 6 saat; hedef < 30 dk.
-- Risk: GitHub datacenter IP'leri 403 alabilir; M1'de erken test; sorunda self-hosted runner veya yerel cron.
+- Risk: GitHub datacenter IP'leri 403 alabilir; M1'de erken test; sorunda self-hosted runner veya manuel yerel koşu.
 
 ## 13.1 Bayios importer bağımlılıkları (uygulama tarafı)
 
@@ -578,7 +579,7 @@ Yayın öncesi kontrol:
 
 | Risk                                                               | Önlem                                                 |
 | ------------------------------------------------------------------ | ----------------------------------------------------- |
-| Actions IP'lerinde 403                                             | Erken test, self-hosted/yerel cron, düşük concurrency |
+| Actions IP'lerinde 403                                             | Erken test, self-hosted/manuel yerel koşu, düşük concurrency |
 | Nav etiketleri tutarsız (ör. Buhar/Standart fırın yer değiştirmiş) | Tam yol eşleşmesi, PDP breadcrumb fallback, rapor     |
 | Kart hierarchy eksik/yanlış                                        | Listing breadcrumb fallback, rapor                    |
 | Ürün ID eksik/yanlış                                               | ID fallback + missing_product_ids raporu; name override |

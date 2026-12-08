@@ -1,6 +1,7 @@
 # ADR-0004: Çıktı şeması ve teslim
 
 - Durum: Kabul edildi; dosya adları/düzeni ADR-0008, ID ADR-0009, 11 sütun/JSON ADR-0010 ile güncellendi
+- Zamanlama: Superseded by ADR-0012 (2026-12-08).
 - Tarih: 2026-11-20
 - İlgili: PRD v0.6 bölüm 9, 13; ADR-0002, ADR-0008, ADR-0009
 - Karar veren: Ürün sahibi + geliştirici
@@ -30,7 +31,7 @@ v0.6'da ürün ID'si ilk sütun olarak eklendi; ana products 11 sütun oldu (son
    - GitHub Actions artifact (14 gün, hata ayıklama)
    - GitHub Release tag data-latest; tarihli dosya adları; overwrite; yalnızca başarılı koşu
    - Partial çıktı Release'e yüklenmez
-7. Zamanlama: aylık iki kez (her ayın 1'i ve 15'i, 03:00 Europe/Istanbul) + workflow_dispatch (command/only/format). Manuel yerel CLI de desteklenir.
+7. Zamanlama: aylık iki kez (her ayın 1'i ve 15'i, 03:00 Europe/Istanbul) + workflow_dispatch (command/only/format). Manuel yerel CLI de desteklenir. (Zamanlanmış koşular ADR-0012 ile kaldırıldı.)
 8. Repoya veri commit edilmez. (Kategori ağacı, açık ürün ve specs cache'leri istisnadır; ADR-0006.)
 9. Başarısız/abort koşuda çıkış kodu 2; workflow fail olur; Release adımı çalışmaz.
 
