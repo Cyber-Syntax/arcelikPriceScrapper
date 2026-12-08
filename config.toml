@@ -253,20 +253,20 @@ app_category = "Mikrodalga Fırın"
 slug = "set-ustu-ocak"
 app_category = "Set Üstü Ocak"
 
-# [L2] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları
-[[categories.include]]
-slug = "beyaz-esya-yedek-parca-ve-aksesuarlari"
-app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
-
-# [L3] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları > Buzdolabı Aksesuarları
-[[categories.include]]
-slug = "buzdolabi-aksesuarlari"
-app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
-
-# [L3] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları > Bulaşık Makinesi Aksesuarları
-[[categories.include]]
-slug = "bulasik-makinesi-aksesuarlari"
-app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
+# # [L2] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları
+# [[categories.include]]
+# slug = "beyaz-esya-yedek-parca-ve-aksesuarlari"
+# app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
+#
+# # [L3] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları > Buzdolabı Aksesuarları
+# [[categories.include]]
+# slug = "buzdolabi-aksesuarlari"
+# app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
+#
+# # [L3] Beyaz Eşya > Beyaz Eşya Yedek Parça ve Aksesuarları > Bulaşık Makinesi Aksesuarları
+# [[categories.include]]
+# slug = "bulasik-makinesi-aksesuarlari"
+# app_category = "Beyaz Eşya Yedek Parça ve Aksesuarları"
 
 # [L1] Ankastre
 [[categories.include]]
@@ -404,10 +404,10 @@ app_category = "Ankastre Bulaşık Makinesi"
 
 # [L2] Ankastre > Ankastre Buzdolabı [duplicate slug]
 
-# [L2] Ankastre > Pişirici Yedek Parça ve Aksesuarları
-[[categories.include]]
-slug = "pisirici-yedek-parca-ve-aksesuarlari"
-app_category = "Pişirici Yedek Parça ve Aksesuarları"
+# # [L2] Ankastre > Pişirici Yedek Parça ve Aksesuarları
+# [[categories.include]]
+# slug = "pisirici-yedek-parca-ve-aksesuarlari"
+# app_category = "Pişirici Yedek Parça ve Aksesuarları"
 
 # [L1] Küçük Ev Aletleri
 [[categories.include]]
@@ -464,10 +464,10 @@ app_category = "Elektrikli Süpürge"
 slug = "el-supurgesi"
 app_category = "Elektrikli Süpürge"
 
-# [L3] Küçük Ev Aletleri > Elektrikli Süpürge > Süpürge Aksesuarları
-[[categories.include]]
-slug = "supurge-aksesuarlari"
-app_category = "Elektrikli Süpürge"
+# # [L3] Küçük Ev Aletleri > Elektrikli Süpürge > Süpürge Aksesuarları
+# [[categories.include]]
+# slug = "supurge-aksesuarlari"
+# app_category = "Elektrikli Süpürge"
 
 # [L2] Küçük Ev Aletleri > Ev Temizlik Ekipmanları ve Teknolojileri
 [[categories.include]]
@@ -726,35 +726,35 @@ app_category = "Outdoor Ekipman"
 
 # [L3] Küçük Ev Aletleri > Outdoor Ekipman > Kahve Demleme Ekipmanları [duplicate slug]
 
-# [L2] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları
-[[categories.include]]
-slug = "kucuk-ev-aletleri-yedek-parca-ve-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+# # [L2] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları
+# [[categories.include]]
+# slug = "kucuk-ev-aletleri-yedek-parca-ve-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
 
-# [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Türk Kahve Makinesi Aksesuarları
-[[categories.include]]
-slug = "turk-kahve-makinesi-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+# # [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Türk Kahve Makinesi Aksesuarları
+# [[categories.include]]
+# slug = "turk-kahve-makinesi-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
 
-# [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Çay Makinesi Aksesuarları
-[[categories.include]]
-slug = "cay-makinesi-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+# # [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Çay Makinesi Aksesuarları
+# [[categories.include]]
+# slug = "cay-makinesi-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
 
-# [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Filtre Kahve Makinesi Aksesuarları
-[[categories.include]]
-slug = "filtre-kahve-makinesi-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
-
-# [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Mikser & Blender Aksesuarları
-[[categories.include]]
-slug = "mikser-blender-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
-
-# [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Ütü Aksesuarları
-[[categories.include]]
-slug = "utu-aksesuarlari"
-app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+# # [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Filtre Kahve Makinesi Aksesuarları
+# [[categories.include]]
+# slug = "filtre-kahve-makinesi-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+#
+# # [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Mikser & Blender Aksesuarları
+# [[categories.include]]
+# slug = "mikser-blender-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
+#
+# # [L3] Küçük Ev Aletleri > Küçük Ev Aletleri Yedek Parça ve Aksesuarları > Ütü Aksesuarları
+# [[categories.include]]
+# slug = "utu-aksesuarlari"
+# app_category = "Küçük Ev Aletleri Yedek Parça ve Aksesuarları"
 
 # [L2] Küçük Ev Aletleri > Buz Makinesi
 [[categories.include]]
@@ -947,10 +947,10 @@ app_category = "Ödeme Sistemleri"
 slug = "akaryakit-cozumleri"
 app_category = "Ödeme Sistemleri"
 
-# [L3] Elektronik > Ödeme Sistemleri > Aksesuarlar
-[[categories.include]]
-slug = "odeme-aksesuarlari"
-app_category = "Ödeme Sistemleri"
+# # [L3] Elektronik > Ödeme Sistemleri > Aksesuarlar
+# [[categories.include]]
+# slug = "odeme-aksesuarlari"
+# app_category = "Ödeme Sistemleri"
 
 # # [L2] Elektronik > Cep Telefonu Aksesuarları
 # [[categories.include]]
@@ -1287,15 +1287,15 @@ app_category = "Kombi"
 slug = "isi-pompasi"
 app_category = "Isı Pompası"
 
-# [L2] Isıtma Soğutma > Isıtma Soğutma Yedek Parça ve Aksesuarları
-[[categories.include]]
-slug = "isitma-sogutma-yedek-parca-ve-aksesuarlari"
-app_category = "Isıtma Soğutma Yedek Parça ve Aksesuarları"
-
-# [L3] Isıtma Soğutma > Isıtma Soğutma Yedek Parça ve Aksesuarları > Klima Aksesuarları
-[[categories.include]]
-slug = "klima-aksesuarlari"
-app_category = "Isıtma Soğutma Yedek Parça ve Aksesuarları"
+# # [L2] Isıtma Soğutma > Isıtma Soğutma Yedek Parça ve Aksesuarları
+# [[categories.include]]
+# slug = "isitma-sogutma-yedek-parca-ve-aksesuarlari"
+# app_category = "Isıtma Soğutma Yedek Parça ve Aksesuarları"
+#
+# # [L3] Isıtma Soğutma > Isıtma Soğutma Yedek Parça ve Aksesuarları > Klima Aksesuarları
+# [[categories.include]]
+# slug = "klima-aksesuarlari"
+# app_category = "Isıtma Soğutma Yedek Parça ve Aksesuarları"
 
 # [L1] Su Sebili & Su Arıtma
 [[categories.include]]
