@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T20:00:08Z",
+  "updated_at": "2026-12-10T18:04:34Z",
   "products": {
     "9205831100": {
       "name": "07325 A",
@@ -916,7 +916,7 @@
     },
     "7294620178": {
       "name": "283655 EB AI Fit",
-      "url": "https://www.arcelik.com.tr/no-frost-buzdolabi/283655-eb-ai-fit-buzdolabi",
+      "url": "https://www.arcelik.com.tr/prime-buzdolabi/283655-eb-ai-fit-buzdolabi",
       "price": "82899",
       "discounted_price": null,
       "price_source": "listing",
@@ -924,7 +924,7 @@
     },
     "7294620155": {
       "name": "283655 EI AI Fit",
-      "url": "https://www.arcelik.com.tr/no-frost-buzdolabi/283655-ei-ai-fit-buzdolabi",
+      "url": "https://www.arcelik.com.tr/prime-buzdolabi/283655-ei-ai-fit-buzdolabi",
       "price": "87699",
       "discounted_price": "85699",
       "price_source": "listing",
@@ -932,7 +932,7 @@
     },
     "7294620112": {
       "name": "283656 EI AI Fit",
-      "url": "https://www.arcelik.com.tr/no-frost-buzdolabi/283656-ei-ai-fit-buzdolabi",
+      "url": "https://www.arcelik.com.tr/prime-buzdolabi/283656-ei-ai-fit-buzdolabi",
       "price": "86499",
       "discounted_price": null,
       "price_source": "listing",
@@ -1988,7 +1988,7 @@
     },
     "7779420287": {
       "name": "AFC 362 B",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-362-b-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-362-b-ankastre-firin",
       "price": "41499",
       "discounted_price": "38999",
       "price_source": "listing",
@@ -1996,7 +1996,7 @@
     },
     "7779420289": {
       "name": "AFC 362 G",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-362-g-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-362-g-ankastre-firin",
       "price": "40999",
       "discounted_price": "38499",
       "price_source": "listing",
@@ -2004,7 +2004,7 @@
     },
     "7779420288": {
       "name": "AFC 362 S",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-362-s-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-362-s-ankastre-firin",
       "price": "39999",
       "discounted_price": "37499",
       "price_source": "listing",
@@ -2028,7 +2028,7 @@
     },
     "7779420292": {
       "name": "AFC 472 B",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-472-b-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-472-b-ankastre-firin",
       "price": "58799",
       "discounted_price": "51799",
       "price_source": "listing",
@@ -2036,7 +2036,7 @@
     },
     "7779320240": {
       "name": "AFC 472 G",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-472-g-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-472-g-ankastre-firin",
       "price": "57499",
       "discounted_price": null,
       "price_source": "listing",
@@ -2044,7 +2044,7 @@
     },
     "7768270262": {
       "name": "AFC 541 B",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-541-b-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-541-b-ankastre-firin",
       "price": "45499",
       "discounted_price": "41999",
       "price_source": "listing",
@@ -2052,7 +2052,7 @@
     },
     "7768270264": {
       "name": "AFC 541 G",
-      "url": "https://www.arcelik.com.tr/afry-buhar-destekli-firin/afc-541-g-ankastre-firin",
+      "url": "https://www.arcelik.com.tr/buhar-destekli-firin/afc-541-g-ankastre-firin",
       "price": "44499",
       "discounted_price": "40999",
       "price_source": "listing",
@@ -6550,6 +6550,46 @@
       "name": "ŞARJ GRUBU",
       "url": "https://www.arcelik.com.tr/sarjli-supurge-aksesuarlari/sarj-grubu-elektrikli-supurge",
       "price": "1800",
+      "discounted_price": null,
+      "price_source": "listing",
+      "discounted_source": "listing"
+    },
+    "9178022300": {
+      "name": "Bıçak",
+      "url": "https://www.arcelik.com.tr/mikser-blender-aksesuarlari/bicak-kucuk-ev-aletleri-yedek-parca-ve-aksesuarlari",
+      "price": "525",
+      "discounted_price": null,
+      "price_source": "listing",
+      "discounted_source": "listing"
+    },
+    "9178007109": {
+      "name": "Doğrayıcının üst bıçağı",
+      "url": "https://www.arcelik.com.tr/mikser-blender-aksesuarlari/dograyicinin-ust-bicagi-kucuk-ev-aletleri-yedek-parca-ve-aksesuarlari",
+      "price": "425",
+      "discounted_price": null,
+      "price_source": "listing",
+      "discounted_source": "listing"
+    },
+    "9191512264": {
+      "name": "hortum",
+      "url": "https://www.arcelik.com.tr/toz-torbasiz-supurge-aksesuarlari/hortum-elektrikli-supurge",
+      "price": "750",
+      "discounted_price": null,
+      "price_source": "listing",
+      "discounted_source": "listing"
+    },
+    "9197062211": {
+      "name": "YV Hava Giriş Filtre Grubu",
+      "url": "https://www.arcelik.com.tr/toz-torbasiz-supurge-aksesuarlari/yv-hava-giris-filtre-grubu-elektrikli-supurge",
+      "price": "375",
+      "discounted_price": null,
+      "price_source": "listing",
+      "discounted_source": "listing"
+    },
+    "9178010801": {
+      "name": "ön motor hepa filtresi",
+      "url": "https://www.arcelik.com.tr/toz-torbasiz-supurge-aksesuarlari/on-motor-hepa-filtresi-elektrikli-supurge",
+      "price": "375",
       "discounted_price": null,
       "price_source": "listing",
       "discounted_source": "listing"
